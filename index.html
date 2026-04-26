@@ -1,0 +1,3716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Udupai · 遇对了</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #080C18;
+  --bg2:     #0D1225;
+  --bg3:     #111830;
+  --card:    rgba(255,255,255,0.04);
+  --card2:   rgba(255,255,255,0.07);
+  --primary: #6366F1;
+  --primary2:#818CF8;
+  --primary3:#4F46E5;
+  --cyan:    #22D3EE;
+  --cyan2:   #67E8F9;
+  --purple:  #A78BFA;
+  --pink:    #F472B6;
+  --green:   #34D399;
+  --gold:    #FBBF24;
+  --text:    #F1F5F9;
+  --text2:   #94A3B8;
+  --text3:   #475569;
+  --border:  rgba(255,255,255,0.08);
+  --border2: rgba(99,102,241,0.3);
+  --glow:    0 0 20px rgba(99,102,241,0.35);
+  --glow2:   0 0 30px rgba(34,211,238,0.25);
+  --shadow:  0 4px 24px rgba(0,0,0,0.5);
+  --shadow2: 0 8px 40px rgba(0,0,0,0.6);
+  --r:  14px;
+  --r2: 20px;
+  --nav-h:    68px;
+  --status-h: 44px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+body{
+  font-family:'Noto Sans SC',sans-serif;
+  background: linear-gradient(135deg,#1a1040 0%,#0d1225 50%,#0a1628 100%);
+  display:flex;justify-content:center;align-items:center;
+  min-height:100vh;overflow:hidden;
+}
+
+/* ── PHONE SHELL ── */
+.phone-shell{
+  width:390px;height:844px;
+  background:var(--bg);
+  border-radius:44px;overflow:hidden;position:relative;
+  display:flex;flex-direction:column;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.08),0 40px 120px rgba(0,0,0,0.7),inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* ── STATUS BAR ── */
+.status-bar{
+  height:var(--status-h);background:transparent;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px 0 28px;position:relative;z-index:100;flex-shrink:0;
+}
+.status-bar .time{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:var(--text);}
+.status-bar .icons{display:flex;gap:6px;align-items:center;color:var(--text);}
+
+/* ── SCREEN SYSTEM ── */
+.screen{
+  position:absolute;top:var(--status-h);left:0;right:0;bottom:0;
+  display:none;flex-direction:column;overflow:hidden;background:var(--bg);
+}
+.screen.active{display:flex;}
+.screen-content{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding-bottom:var(--nav-h);
+}
+.screen-content::-webkit-scrollbar{display:none;}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  height:var(--nav-h);
+  background:rgba(8,12,24,0.95);
+  backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-around;
+  padding:0 16px 8px;
+  position:absolute;bottom:0;left:0;right:0;z-index:50;
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  cursor:pointer;padding:6px 14px;border-radius:12px;
+  transition:all 0.2s;
+}
+.nav-icon{font-size:20px;transition:transform 0.2s;}
+.nav-label{font-size:10px;color:var(--text3);font-weight:600;letter-spacing:.3px;}
+.nav-item.active .nav-label{color:var(--primary2);}
+.nav-item.active .nav-icon{transform:scale(1.1);}
+.nav-center-btn{
+  width:54px;height:54px;border-radius:27px;
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:var(--glow),0 4px 16px rgba(99,102,241,0.5);
+  cursor:pointer;margin-top:-20px;gap:1px;
+  transition:transform 0.2s,box-shadow 0.2s;
+  border:1px solid rgba(255,255,255,0.15);
+}
+.nav-center-btn:active{transform:scale(0.95);}
+.nav-center-btn .nav-icon{font-size:18px;color:#fff;}
+.nav-center-btn .nav-label{font-size:9px;color:rgba(255,255,255,0.85);font-weight:700;}
+
+/* ── SHARED COMPONENTS ── */
+.chip{
+  display:inline-flex;align-items:center;
+  background:rgba(99,102,241,0.12);
+  border:1px solid rgba(99,102,241,0.25);
+  color:var(--primary2);font-size:10px;font-weight:700;
+  padding:3px 10px;border-radius:100px;letter-spacing:.5px;
+}
+.chip.cyan{background:rgba(34,211,238,0.1);border-color:rgba(34,211,238,0.25);color:var(--cyan2);}
+.chip.pink{background:rgba(244,114,182,0.1);border-color:rgba(244,114,182,0.25);color:var(--pink);}
+.chip.green{background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.25);color:var(--green);}
+.chip.gold{background:rgba(251,191,36,0.1);border-color:rgba(251,191,36,0.25);color:var(--gold);}
+
+.glass-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  backdrop-filter:blur(12px);
+}
+.glass-card2{
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;font-size:14px;font-weight:700;
+  padding:13px 24px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:var(--glow);letter-spacing:.3px;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.btn-primary:active{transform:scale(0.97);box-shadow:0 0 10px rgba(99,102,241,0.3);}
+
+.btn-ghost{
+  background:transparent;color:var(--primary2);
+  font-size:13px;font-weight:700;
+  padding:10px 20px;border-radius:100px;
+  border:1px solid var(--border2);cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-ghost:hover{background:rgba(99,102,241,0.1);}
+
+.section-hd{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:4px 20px 14px;
+}
+.section-hd-title{
+  font-family:'Outfit',sans-serif;
+  font-size:17px;font-weight:700;color:var(--text);
+}
+.section-hd-more{font-size:12px;color:var(--primary2);font-weight:600;cursor:pointer;}
+
+/* ══════════════════════════════════════
+   HOME SCREEN
+══════════════════════════════════════ */
+.home-header{
+  padding:12px 20px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.home-logo{
+  font-family:'Outfit',sans-serif;
+  font-size:26px;font-weight:900;letter-spacing:-1px;
+  background:linear-gradient(135deg,var(--cyan),var(--primary2),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.home-actions{display:flex;gap:10px;}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+  cursor:pointer;transition:all 0.2s;
+}
+.icon-btn:active{background:var(--card2);}
+
+/* BANNER */
+.banner-wrap{margin:0 20px 20px;position:relative;border-radius:var(--r2);overflow:hidden;height:158px;}
+.banner-track{display:flex;transition:transform 0.5s cubic-bezier(.4,0,.2,1);height:100%;}
+.banner-slide{
+  min-width:100%;height:100%;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;padding:20px;
+}
+.banner-slide img.banner-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:brightness(0.45);
+}
+.banner-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,12,24,0.9) 0%,rgba(8,12,24,0.1) 100%);
+}
+.banner-content{position:relative;z-index:1;}
+.banner-tag{
+  display:inline-block;
+  background:rgba(99,102,241,0.2);border:1px solid rgba(99,102,241,0.4);
+  color:var(--primary2);font-size:10px;font-weight:700;
+  padding:3px 10px;border-radius:100px;margin-bottom:6px;letter-spacing:.8px;
+}
+.banner-title{color:#fff;font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;line-height:1.25;}
+.banner-sub{color:rgba(255,255,255,0.5);font-size:11px;margin-top:4px;}
+.banner-dots{position:absolute;bottom:12px;right:16px;display:flex;gap:5px;}
+.dot{width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,0.3);transition:all .3s;}
+.dot.active{width:16px;background:var(--primary2);}
+
+/* SECTION TABS */
+.section-tabs{
+  display:flex;margin:0 20px 18px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:100px;padding:4px;
+}
+.tab-btn{
+  flex:1;padding:8px 4px;text-align:center;
+  font-size:12px;font-weight:700;color:var(--text3);
+  cursor:pointer;border-radius:100px;transition:all .25s;border:none;background:none;
+  letter-spacing:.3px;
+}
+.tab-btn.active{
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;box-shadow:var(--glow);
+}
+
+.section-panel{display:none;}
+.section-panel.active{display:block;}
+
+/* MATCH CARDS */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px;}
+.match-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r2);overflow:hidden;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;position:relative;
+}
+.match-card:active{transform:scale(0.97);}
+.match-card-img{width:100%;aspect-ratio:3/4;overflow:hidden;position:relative;}
+.match-card-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+.verify-badge{
+  position:absolute;top:8px;right:8px;
+  background:linear-gradient(135deg,var(--gold),#F59E0B);
+  color:#000;font-size:9px;font-weight:800;
+  padding:3px 8px;border-radius:100px;letter-spacing:.3px;
+}
+.online-dot{
+  position:absolute;top:9px;left:9px;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--green);box-shadow:0 0 6px var(--green);
+  border:2px solid var(--bg3);
+}
+.match-card-body{padding:10px 12px 4px;}
+.match-name{font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;color:var(--text);}
+.match-meta{font-size:11px;color:var(--text2);margin-top:2px;}
+.match-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+.tag{
+  background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);
+  color:var(--primary2);font-size:10px;font-weight:600;
+  padding:2px 8px;border-radius:100px;
+}
+.match-card-footer{padding:8px 12px 12px;display:flex;gap:8px;}
+.btn-ai{
+  flex:1;background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;font-size:11px;font-weight:700;
+  padding:8px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:0 2px 10px rgba(99,102,241,0.4);letter-spacing:.3px;
+}
+.btn-like{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;
+}
+
+/* ── EVENT CARDS ── */
+.event-list{padding:0 20px;display:flex;flex-direction:column;gap:14px;}
+.event-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r2);overflow:hidden;cursor:pointer;
+  transition:transform .2s;
+}
+.event-card:active{transform:scale(0.98);}
+.event-img{width:100%;height:150px;overflow:hidden;position:relative;}
+.event-img img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.75);}
+.event-badge{
+  position:absolute;top:12px;left:12px;
+  background:rgba(99,102,241,0.85);color:#fff;
+  font-size:10px;font-weight:700;padding:4px 10px;border-radius:100px;
+  backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15);
+}
+.event-spots{
+  position:absolute;bottom:12px;right:12px;
+  background:rgba(0,0,0,0.65);color:var(--pink);
+  font-size:10px;font-weight:700;padding:4px 10px;
+  border-radius:100px;backdrop-filter:blur(8px);border:1px solid rgba(244,114,182,0.3);
+}
+.event-body{padding:14px 16px 0;}
+.event-title{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:var(--text);}
+.event-info{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.event-info-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text2);}
+.event-footer{padding:12px 16px 14px;display:flex;justify-content:space-between;align-items:center;}
+.event-price{font-family:'Outfit',sans-serif;font-size:17px;font-weight:800;color:var(--cyan);}
+.event-price span{font-size:11px;font-weight:400;color:var(--text3);}
+.btn-join{
+  background:linear-gradient(135deg,var(--cyan),#0EA5E9);
+  color:#000;font-size:12px;font-weight:800;
+  padding:9px 20px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:var(--glow2);letter-spacing:.3px;
+}
+
+/* ── WISH POOL ── */
+.wish-tabs{
+  display:flex;gap:8px;padding:0 20px 14px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.wish-tabs::-webkit-scrollbar{display:none;}
+.wish-tab{
+  white-space:nowrap;padding:7px 16px;border-radius:100px;
+  font-size:12px;font-weight:700;cursor:pointer;border:none;
+  background:var(--card);color:var(--text3);
+  border:1px solid var(--border);transition:all .2s;letter-spacing:.3px;
+}
+.wish-tab.active{
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;border-color:transparent;box-shadow:var(--glow);
+}
+.wish-cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px;}
+.wish-card{
+  border-radius:var(--r2);overflow:hidden;cursor:pointer;
+  position:relative;box-shadow:var(--shadow);
+  transition:transform .2s;border:1px solid rgba(255,255,255,0.08);
+}
+.wish-card:active{transform:scale(0.97);}
+.wish-card-bg{padding:14px;min-height:175px;display:flex;flex-direction:column;justify-content:space-between;}
+.wc-1{background:linear-gradient(135deg,#1e3a5f,#2563eb);}
+.wc-2{background:linear-gradient(135deg,#2d1b69,#7c3aed);}
+.wc-3{background:linear-gradient(135deg,#064e3b,#059669);}
+.wc-4{background:linear-gradient(135deg,#4a044e,#a21caf);}
+.wc-5{background:linear-gradient(135deg,#1e1b4b,#4338ca);}
+.wc-6{background:linear-gradient(135deg,#7f1d1d,#dc2626);}
+.wish-ai-badge{
+  display:inline-block;background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.9);
+  font-size:9px;font-weight:700;padding:2px 8px;border-radius:100px;
+  border:1px solid rgba(255,255,255,0.2);letter-spacing:.5px;
+}
+.wish-text{color:#fff;font-size:12px;font-weight:500;line-height:1.5;margin-top:6px;text-shadow:0 1px 3px rgba(0,0,0,0.3);}
+.wish-emoji{font-size:28px;}
+.wish-card-tags{display:flex;flex-wrap:wrap;gap:3px;}
+.wish-card-tag{
+  background:rgba(255,255,255,0.18);color:#fff;
+  font-size:10px;font-weight:600;padding:2px 7px;border-radius:100px;
+}
+.wish-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.wish-timer{color:rgba(255,255,255,0.6);font-size:10px;}
+.wish-claim{
+  background:rgba(255,255,255,0.9);color:#1e1b4b;
+  font-size:10px;font-weight:800;padding:4px 11px;border-radius:100px;border:none;cursor:pointer;
+}
+.gacha-section{padding:0 20px;}
+.gacha-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r2);padding:18px;
+  display:flex;align-items:center;gap:14px;margin-bottom:12px;
+  cursor:pointer;transition:border-color .2s;
+}
+.gacha-card:hover{border-color:var(--border2);}
+.gacha-icon{font-size:40px;}
+.gacha-info{flex:1;}
+.gacha-title{font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;color:var(--text);}
+.gacha-sub{font-size:11px;color:var(--text2);margin-top:3px;}
+.gacha-count{padding:4px 10px;border-radius:100px;font-size:10px;font-weight:700;}
+.emotion-section{padding:0 20px;}
+.emotion-post-btn{
+  background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);
+  padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;cursor:pointer;
+}
+.emotion-post-placeholder{flex:1;color:var(--text3);font-size:13px;}
+.emotion-feed{display:flex;flex-direction:column;gap:12px;}
+.emotion-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r2);padding:16px;
+}
+.emotion-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.emotion-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.emotion-user{font-size:13px;font-weight:700;color:var(--text);}
+.emotion-time{font-size:11px;color:var(--text3);}
+.emotion-content{font-size:13px;color:var(--text2);line-height:1.7;}
+.emotion-music{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:10px 14px;margin-top:10px;display:flex;align-items:center;gap:10px;
+}
+.music-title{font-size:12px;font-weight:700;color:var(--text);}
+.music-artist{font-size:11px;color:var(--text3);}
+.emotion-actions{display:flex;gap:14px;margin-top:12px;}
+.emotion-action{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text3);cursor:pointer;}
+.resonate-badge{
+  background:linear-gradient(135deg,var(--primary),var(--purple));
+  color:#fff;font-size:10px;font-weight:700;
+  padding:3px 10px;border-radius:100px;margin-left:auto;cursor:pointer;
+  box-shadow:var(--glow);
+}
+
+/* ══════════════════════════════════════
+   EVENT DETAIL SCREEN
+══════════════════════════════════════ */
+.detail-header{
+  position:relative;height:240px;overflow:hidden;flex-shrink:0;
+}
+.detail-header img{width:100%;height:100%;object-fit:cover;filter:brightness(0.55);}
+.detail-header-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(8,12,24,0.3) 0%,rgba(8,12,24,0.85) 100%);
+}
+.detail-header-back{
+  position:absolute;top:12px;left:16px;
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(8,12,24,0.6);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:#fff;cursor:pointer;backdrop-filter:blur(8px);
+}
+.detail-header-share{
+  position:absolute;top:12px;right:16px;
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(8,12,24,0.6);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;cursor:pointer;backdrop-filter:blur(8px);
+}
+.detail-header-content{
+  position:absolute;bottom:20px;left:20px;right:20px;
+}
+.detail-header-tags{display:flex;gap:8px;margin-bottom:8px;}
+.detail-title{
+  font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;
+  color:#fff;line-height:1.25;
+}
+.detail-sub{color:rgba(255,255,255,0.6);font-size:12px;margin-top:6px;}
+
+.detail-body{padding:20px;}
+.detail-info-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;
+}
+.detail-info-item{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r);padding:12px 14px;
+}
+.dii-label{font-size:10px;color:var(--text3);font-weight:600;letter-spacing:.5px;margin-bottom:4px;}
+.dii-value{font-size:13px;font-weight:700;color:var(--text);}
+
+.detail-section-title{
+  font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:var(--text);
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.detail-section-title::after{
+  content:'';flex:1;height:1px;background:var(--border);
+}
+
+/* SCHEDULE TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:0;margin-bottom:20px;}
+.timeline-item{display:flex;gap:14px;position:relative;}
+.timeline-item:not(:last-child) .tl-line{flex:1;}
+.tl-dot-wrap{display:flex;flex-direction:column;align-items:center;width:24px;flex-shrink:0;}
+.tl-dot{
+  width:10px;height:10px;border-radius:50%;margin-top:4px;flex-shrink:0;
+  background:var(--primary);box-shadow:0 0 8px rgba(99,102,241,0.6);
+  border:2px solid var(--bg3);
+}
+.tl-line{width:1px;background:var(--border);margin:4px auto 0;}
+.tl-content{padding:0 0 18px;flex:1;}
+.tl-time{font-size:11px;color:var(--primary2);font-weight:700;margin-bottom:3px;}
+.tl-event{font-size:13px;font-weight:600;color:var(--text);}
+.tl-desc{font-size:11px;color:var(--text2);margin-top:2px;line-height:1.5;}
+
+.detail-desc{
+  font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:20px;
+}
+
+.organizer-row{
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px;
+}
+.organizer-avatar{
+  width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0;
+  background:linear-gradient(135deg,var(--primary),var(--purple));
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.organizer-name{font-size:13px;font-weight:700;color:var(--text);}
+.organizer-tag{font-size:11px;color:var(--text3);margin-top:2px;}
+.organizer-follow{
+  margin-left:auto;background:transparent;border:1px solid var(--border2);
+  color:var(--primary2);font-size:12px;font-weight:700;
+  padding:6px 14px;border-radius:100px;cursor:pointer;
+}
+
+.detail-sticky-footer{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(8,12,24,0.95);border-top:1px solid var(--border);
+  backdrop-filter:blur(12px);
+  padding:12px 20px 24px;
+  display:flex;align-items:center;gap:14px;
+}
+.detail-footer-price{
+  font-family:'Outfit',sans-serif;font-size:22px;font-weight:900;color:var(--cyan);
+}
+.detail-footer-price span{font-size:12px;font-weight:400;color:var(--text3);}
+.detail-register-btn{
+  flex:1;background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;font-size:15px;font-weight:800;
+  padding:14px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:var(--glow);letter-spacing:.3px;
+}
+
+/* ══════════════════════════════════════
+   AI MATCHMAKER SCREEN
+══════════════════════════════════════ */
+.ai-header{
+  padding:16px 20px;
+  background:linear-gradient(180deg,rgba(99,102,241,0.15) 0%,transparent 100%);
+  border-bottom:1px solid var(--border);
+}
+.ai-header-logo{
+  font-family:'Outfit',sans-serif;
+  font-size:22px;font-weight:900;
+  background:linear-gradient(135deg,var(--cyan),var(--primary2),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:-0.5px;
+}
+.ai-header-sub{font-size:12px;color:var(--text3);margin-top:3px;}
+
+.matchmaker-headline{
+  font-family:'Outfit',sans-serif;
+  font-size:22px;font-weight:800;color:var(--text);
+  line-height:1.3;padding:20px 20px 16px;
+}
+.matchmaker-headline em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--cyan),var(--primary2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+/* ── MATCHMAKER 田字布局 (2x2 霓虹卡) ── */
+.mk-stars-bg{
+  position:relative;padding:6px 16px 10px;
+  background:
+    radial-gradient(1.5px 1.5px at 20% 18%,rgba(255,255,255,0.5),transparent),
+    radial-gradient(1px 1px at 65% 35%,rgba(167,139,250,0.6),transparent),
+    radial-gradient(1.5px 1.5px at 85% 15%,rgba(255,255,255,0.4),transparent),
+    radial-gradient(1px 1px at 30% 75%,rgba(34,211,238,0.5),transparent),
+    radial-gradient(1.5px 1.5px at 80% 85%,rgba(255,255,255,0.45),transparent),
+    radial-gradient(1px 1px at 15% 55%,rgba(244,114,182,0.5),transparent),
+    radial-gradient(1px 1px at 50% 90%,rgba(255,255,255,0.4),transparent),
+    radial-gradient(1.5px 1.5px at 45% 25%,rgba(99,102,241,0.5),transparent),
+    radial-gradient(ellipse at center,rgba(20,8,40,0.6) 0%,rgba(8,4,20,0.8) 100%);
+}
+.mk-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  padding:8px 16px 4px;
+}
+.mk-card{
+  border-radius:18px;overflow:hidden;cursor:pointer;position:relative;
+  background:linear-gradient(180deg,#0a0418 0%,#150828 50%,#0a0418 100%);
+  border:1.5px solid;
+  padding:14px 12px 14px;
+  transition:transform .2s;
+  display:flex;flex-direction:column;align-items:center;
+}
+.mk-card:active{transform:scale(0.97);}
+.mk-card.neon-pink{
+  border-color:#F472B6;
+  box-shadow:0 0 14px rgba(244,114,182,0.55),inset 0 0 14px rgba(244,114,182,0.1);
+}
+.mk-card.neon-cyan{
+  border-color:#22D3EE;
+  box-shadow:0 0 14px rgba(34,211,238,0.55),inset 0 0 14px rgba(34,211,238,0.1);
+}
+.mk-card.neon-purple{
+  border-color:#A78BFA;
+  box-shadow:0 0 14px rgba(167,139,250,0.5),inset 0 0 14px rgba(167,139,250,0.1);
+}
+.mk-card.neon-orange{
+  border-color:#FB923C;
+  box-shadow:0 0 14px rgba(251,146,60,0.5),inset 0 0 14px rgba(251,146,60,0.1);
+}
+.mk-card.selected{
+  transform:translateY(-2px);
+}
+.mk-card.selected::before{
+  content:'✓';
+  position:absolute;top:8px;right:8px;
+  width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,#22D3EE,#A78BFA);
+  color:#fff;font-size:13px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 10px rgba(34,211,238,0.6);
+  z-index:5;
+}
+.mk-avatar{
+  width:96px;height:96px;border-radius:50%;
+  overflow:hidden;position:relative;
+  border:2px solid rgba(255,255,255,0.08);
+  background:#1a0a2e;flex-shrink:0;
+}
+.mk-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+.mk-name-pill{
+  margin-top:-14px;padding:5px 18px;border-radius:100px;
+  background:#000;border:1px solid rgba(255,255,255,0.18);
+  font-family:'Outfit',sans-serif;font-size:13px;font-weight:800;
+  color:#fff;letter-spacing:.5px;position:relative;z-index:2;
+  box-shadow:0 2px 8px rgba(0,0,0,0.4);
+}
+.mk-card.neon-pink .mk-name-pill{border-color:rgba(244,114,182,0.5);}
+.mk-card.neon-cyan .mk-name-pill{border-color:rgba(34,211,238,0.5);}
+.mk-card.neon-purple .mk-name-pill{border-color:rgba(167,139,250,0.5);}
+.mk-card.neon-orange .mk-name-pill{border-color:rgba(251,146,60,0.5);}
+.mk-desc{
+  margin-top:10px;font-size:11px;line-height:1.65;color:rgba(255,255,255,0.7);
+  text-align:center;min-height:75px;
+}
+.mk-divider{
+  width:80%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent);
+  margin:10px 0 8px;
+}
+.mk-price{
+  font-family:'Outfit',sans-serif;font-size:22px;font-weight:900;
+  letter-spacing:-0.5px;
+}
+.mk-card.neon-pink .mk-price{
+  background:linear-gradient(90deg,#F472B6,#22D3EE);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.mk-card.neon-cyan .mk-price{
+  background:linear-gradient(90deg,#22D3EE,#A78BFA);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.mk-card.neon-purple .mk-price{
+  background:linear-gradient(90deg,#A78BFA,#F472B6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.mk-card.neon-orange .mk-price{
+  background:linear-gradient(90deg,#FB923C,#FBBF24);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.mk-price-yen{font-size:14px;font-weight:700;}
+
+.start-chat-area{padding:20px;}
+.start-chat-btn{
+  width:100%;
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;font-size:15px;font-weight:800;
+  padding:16px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:var(--glow),0 4px 20px rgba(99,102,241,0.4);
+  display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.3px;
+}
+.start-chat-note{text-align:center;color:var(--text3);font-size:11px;margin-top:10px;}
+
+/* CHAT SCREEN */
+.chat-header{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:12px 20px;display:flex;align-items:center;gap:12px;flex-shrink:0;
+}
+.chat-back{color:var(--text);font-size:24px;cursor:pointer;}
+.chat-avatar{
+  width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;
+  border:2px solid var(--primary);box-shadow:var(--glow);
+}
+.chat-avatar img{width:100%;height:100%;object-fit:cover;}
+.chat-name{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:var(--text);}
+.chat-status{font-size:11px;color:var(--green);}
+.chat-messages{
+  flex:1;overflow-y:auto;padding:16px;
+  display:flex;flex-direction:column;gap:14px;
+  scrollbar-width:none;background:var(--bg);
+}
+.chat-messages::-webkit-scrollbar{display:none;}
+.msg-row{display:flex;gap:10px;align-items:flex-end;}
+.msg-row.user{flex-direction:row-reverse;}
+.msg-av{
+  width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;
+  border:1.5px solid var(--border);
+}
+.msg-av img{width:100%;height:100%;object-fit:cover;}
+.msg-av-user{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--purple));
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+}
+.msg-bubble{
+  max-width:240px;padding:11px 14px;border-radius:18px;
+  font-size:13px;line-height:1.55;color:var(--text);
+  background:var(--bg3);border:1px solid var(--border);
+}
+.msg-row.user .msg-bubble{
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;border-color:transparent;border-bottom-right-radius:4px;
+}
+.msg-row:not(.user) .msg-bubble{border-bottom-left-radius:4px;}
+.msg-options{display:flex;flex-direction:column;gap:8px;max-width:240px;margin-left:42px;}
+.msg-option{
+  background:var(--bg3);border:1px solid var(--border2);
+  color:var(--primary2);font-size:13px;font-weight:600;
+  padding:10px 16px;border-radius:100px;cursor:pointer;text-align:center;
+  transition:all .2s;
+}
+.msg-option:hover{background:rgba(99,102,241,0.15);}
+.msg-pool-cards{display:flex;flex-direction:column;gap:10px;max-width:260px;margin-left:42px;}
+.pool-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px;cursor:pointer;
+  transition:border-color .2s;position:relative;overflow:hidden;
+}
+.pool-card.best{border-color:var(--gold);}
+.pool-best-badge{
+  position:absolute;top:0;right:0;
+  background:var(--gold);color:#000;font-size:9px;font-weight:800;
+  padding:3px 10px;border-bottom-left-radius:8px;
+}
+.pool-name{font-size:13px;font-weight:700;color:var(--text);}
+.pool-price{font-family:'Outfit',sans-serif;font-size:20px;font-weight:900;color:var(--cyan);margin-top:3px;}
+.pool-price span{font-size:12px;font-weight:400;color:var(--text3);}
+.pool-desc{font-size:11px;color:var(--text2);margin-top:4px;line-height:1.4;}
+.chat-input-area{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:10px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.chat-input{
+  flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:100px;
+  padding:10px 16px;font-size:13px;color:var(--text);outline:none;
+  font-family:'Noto Sans SC',sans-serif;
+}
+.chat-input::placeholder{color:var(--text3);}
+.chat-send{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:#fff;box-shadow:var(--glow);
+}
+.typing-indicator{display:flex;gap:4px;align-items:center;padding:2px 0;}
+.typing-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--text3);
+  animation:bounce 1.2s infinite;
+}
+.typing-dot:nth-child(2){animation-delay:.2s;}
+.typing-dot:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-6px);}}
+
+/* ══════════════════════════════════════
+   MY SCREEN
+══════════════════════════════════════ */
+.profile-header{
+  padding:16px 20px 28px;
+  background:linear-gradient(180deg,rgba(99,102,241,0.12) 0%,transparent 100%);
+  border-bottom:1px solid var(--border);
+}
+.profile-top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.my-title{font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;color:var(--text);}
+.profile-top{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.profile-avatar{
+  width:68px;height:68px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--purple));
+  display:flex;align-items:center;justify-content:center;font-size:32px;
+  border:2px solid rgba(99,102,241,0.4);box-shadow:var(--glow);flex-shrink:0;
+}
+.profile-name{font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;color:var(--text);}
+.profile-id{font-size:12px;color:var(--text3);margin-top:3px;}
+.verify-btn{
+  background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);
+  color:var(--green);font-size:11px;font-weight:700;
+  padding:5px 12px;border-radius:100px;cursor:pointer;margin-top:6px;display:inline-block;
+}
+.profile-stats{
+  display:flex;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px 0;
+}
+.profile-stat{flex:1;text-align:center;border-right:1px solid var(--border);}
+.profile-stat:last-child{border-right:none;}
+.stat-num{font-family:'Outfit',sans-serif;font-size:20px;font-weight:900;color:var(--text);}
+.stat-label{font-size:11px;color:var(--text3);margin-top:2px;}
+
+.my-content{padding:16px 20px 0;}
+.my-section{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r2);margin-bottom:14px;overflow:hidden;
+}
+.my-menu-item{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;cursor:pointer;border-top:1px solid var(--border);
+  transition:background .2s;
+}
+.my-menu-item:first-child{border-top:none;}
+.my-menu-item:active{background:var(--card2);}
+.my-menu-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.mi-1{background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(79,70,229,0.3));border:1px solid rgba(99,102,241,0.2);}
+.mi-2{background:linear-gradient(135deg,rgba(251,191,36,0.2),rgba(245,158,11,0.3));border:1px solid rgba(251,191,36,0.2);}
+.mi-3{background:linear-gradient(135deg,rgba(34,211,238,0.2),rgba(14,165,233,0.3));border:1px solid rgba(34,211,238,0.2);}
+.mi-4{background:linear-gradient(135deg,rgba(52,211,153,0.2),rgba(16,185,129,0.3));border:1px solid rgba(52,211,153,0.2);}
+.mi-5{background:rgba(255,255,255,0.04);border:1px solid var(--border);}
+.my-menu-label{flex:1;font-size:14px;font-weight:600;color:var(--text);}
+.my-menu-sub{font-size:11px;color:var(--text3);margin-top:2px;}
+.my-menu-arrow{color:var(--text3);font-size:16px;}
+.my-menu-badge{
+  background:linear-gradient(135deg,var(--primary),var(--primary3));color:#fff;
+  font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;
+}
+
+/* ── ORDER SCREEN ── */
+.sub-header{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:12px 20px;display:flex;align-items:center;gap:12px;flex-shrink:0;
+}
+.back-btn{font-size:24px;cursor:pointer;color:var(--text);}
+.sub-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;color:var(--text);}
+.order-list{padding:16px 20px 0;}
+.order-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r2);padding:16px;margin-bottom:12px;
+}
+.order-card-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.order-date{font-size:12px;color:var(--text3);}
+.order-status{
+  font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;
+}
+.status-active{background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:var(--green);}
+.order-divider{height:1px;background:var(--border);margin:12px 0;}
+.order-pool-name{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:var(--text);}
+.order-mk{font-size:12px;color:var(--text2);margin-top:4px;}
+.order-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
+.order-total{font-family:'Outfit',sans-serif;font-size:16px;font-weight:900;color:var(--cyan);}
+.order-action-btn{
+  background:transparent;border:1px solid var(--border2);
+  color:var(--primary2);font-size:12px;font-weight:700;
+  padding:7px 16px;border-radius:100px;cursor:pointer;
+}
+
+/* ── SETTINGS ── */
+.settings-logout-btn{
+  width:100%;margin:16px 0;
+  background:transparent;
+  border:1px solid rgba(239,68,68,0.3);color:#F87171;
+  font-size:14px;font-weight:700;
+  padding:14px;border-radius:100px;cursor:pointer;
+}
+.settings-deactivate{text-align:center;color:var(--text3);font-size:12px;cursor:pointer;padding:8px;}
+
+/* ══════════════════════════════════════
+   OVERLAYS / MODALS
+══════════════════════════════════════ */
+.overlay{
+  position:absolute;inset:0;z-index:200;
+  background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);
+  display:none;
+}
+.overlay.show{display:flex;}
+
+/* PAYMENT */
+.payment-overlay{align-items:flex-end;}
+.payment-sheet{
+  width:100%;background:var(--bg2);border:1px solid var(--border);
+  border-radius:28px 28px 0 0;padding:24px 24px 40px;
+  animation:slideUp .35s cubic-bezier(.4,0,.2,1);
+}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.sheet-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 20px;}
+.payment-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;color:var(--text);text-align:center;}
+.payment-plan{
+  background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);
+  padding:16px;margin:16px 0;
+}
+.payment-plan-name{font-size:14px;font-weight:700;color:var(--text);}
+.payment-plan-price{font-family:'Outfit',sans-serif;font-size:30px;font-weight:900;color:var(--cyan);margin-top:4px;}
+.payment-plan-desc{font-size:12px;color:var(--text2);margin-top:6px;line-height:1.5;}
+.payment-features{display:flex;flex-direction:column;gap:6px;margin:12px 0;}
+.payment-feature{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);}
+.payment-methods{display:flex;gap:10px;margin:14px 0;}
+.payment-method{
+  flex:1;border:1px solid var(--border);background:var(--bg3);border-radius:12px;
+  padding:10px;text-align:center;cursor:pointer;
+  font-size:12px;font-weight:600;color:var(--text2);transition:all .2s;
+}
+.payment-method.selected{border-color:var(--primary);color:var(--primary2);background:rgba(99,102,241,0.1);}
+.pay-btn{
+  width:100%;
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;font-size:15px;font-weight:800;
+  padding:15px;border-radius:100px;border:none;cursor:pointer;box-shadow:var(--glow);
+}
+
+/* PHONE VERIFY MODAL */
+.verify-modal-wrap{align-items:center;justify-content:center;padding:16px;}
+.verify-modal{
+  width:100%;background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r2);padding:24px 20px;
+  animation:fadeZoom .3s cubic-bezier(.4,0,.2,1);
+}
+@keyframes fadeZoom{from{opacity:0;transform:scale(0.9);}to{opacity:1;transform:scale(1);}}
+.verify-step{display:none;}
+.verify-step.active{display:block;}
+.verify-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;color:var(--text);text-align:center;margin-bottom:6px;}
+.verify-sub{font-size:13px;color:var(--text3);text-align:center;margin-bottom:20px;line-height:1.5;}
+.verify-input-wrap{position:relative;margin-bottom:12px;}
+.verify-input{
+  width:100%;background:var(--bg3);border:1px solid var(--border);
+  border-radius:12px;padding:14px 16px;font-size:15px;color:var(--text);
+  outline:none;font-family:'Outfit',sans-serif;transition:border-color .2s;
+}
+.verify-input:focus{border-color:var(--primary);}
+.verify-input::placeholder{color:var(--text3);}
+.sms-btn{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:transparent;border:none;color:var(--primary2);font-size:13px;font-weight:700;cursor:pointer;
+}
+.otp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.otp-box{
+  width:100%;height:52px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:12px;text-align:center;font-family:'Outfit',sans-serif;
+  font-size:22px;font-weight:700;color:var(--text);outline:none;
+  min-width:0;box-sizing:border-box;
+}
+.otp-box:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,0.15);}
+.verify-next-btn{
+  width:100%;
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;font-size:15px;font-weight:800;padding:14px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:var(--glow);letter-spacing:.3px;margin-top:4px;
+}
+.verify-cancel{
+  width:100%;background:transparent;border:none;
+  color:var(--text3);font-size:13px;cursor:pointer;padding:12px;
+}
+.verify-success-icon{font-size:64px;text-align:center;margin:16px 0;}
+
+/* POSTER OVERLAY */
+.poster-overlay{align-items:center;justify-content:center;flex-direction:column;gap:16px;}
+.poster{
+  width:272px;
+  background:linear-gradient(135deg,#0d1225,#1a1040,#0d1225);
+  border:1px solid rgba(99,102,241,0.3);border-radius:24px;padding:24px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  box-shadow:var(--glow),0 20px 60px rgba(0,0,0,0.6);
+}
+.poster-logo{
+  font-family:'Outfit',sans-serif;font-size:18px;font-weight:900;
+  background:linear-gradient(135deg,var(--cyan),var(--primary2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.poster-avatar-lg{
+  width:76px;height:76px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--purple));
+  display:flex;align-items:center;justify-content:center;font-size:38px;
+  border:2px solid rgba(99,102,241,0.4);box-shadow:var(--glow);
+}
+.poster-name{font-family:'Outfit',sans-serif;font-size:19px;font-weight:800;color:var(--text);}
+.poster-info{font-size:12px;color:var(--text2);text-align:center;line-height:1.7;}
+.poster-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
+.poster-tag{
+  background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.25);
+  color:var(--primary2);font-size:11px;padding:3px 11px;border-radius:100px;
+}
+.poster-qr{
+  width:56px;height:56px;background:var(--bg3);border-radius:10px;
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:36px;
+}
+.poster-slogan{color:var(--text3);font-size:10px;letter-spacing:1px;}
+.poster-close-btn{
+  background:rgba(255,255,255,0.1);border:1px solid var(--border);color:var(--text);
+  font-size:14px;font-weight:700;padding:12px 36px;
+  border-radius:100px;cursor:pointer;
+}
+
+/* GACHA MODAL */
+.gacha-modal{align-items:center;justify-content:center;}
+.gacha-box{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:28px;padding:28px;width:300px;text-align:center;
+  box-shadow:var(--glow),var(--shadow2);
+  animation:fadeZoom .3s cubic-bezier(.4,0,.2,1);
+}
+.gacha-box-icon{font-size:72px;animation:popIn .4s cubic-bezier(.4,0,.2,1);}
+@keyframes popIn{from{transform:scale(0) rotate(-20deg);}to{transform:scale(1) rotate(0);}}
+.gacha-box-title{font-family:'Outfit',sans-serif;font-size:17px;font-weight:800;color:var(--text);margin-top:10px;}
+.gacha-box-content{
+  background:var(--bg3);border:1px solid var(--border);border-radius:14px;
+  padding:14px;margin:14px 0;font-size:13px;color:var(--text2);line-height:1.7;text-align:left;
+}
+.gacha-close-btn{
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;font-size:14px;font-weight:700;
+  padding:12px 28px;border-radius:100px;border:none;cursor:pointer;box-shadow:var(--glow);
+}
+
+/* ── DIGITAL VIRTUAL AVATARS ── */
+.dv-avatar{
+  width:100%;height:100%;
+  background:linear-gradient(160deg,#050810 0%,#0d1225 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;gap:10px;
+}
+.dv-glow-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 42%,var(--dv-ca,rgba(34,211,238,0.13)) 0%,transparent 65%);
+}
+.dv-grid-ov{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--dv-c,#22D3EE) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--dv-c,#22D3EE) 1px,transparent 1px);
+  background-size:28px 28px;opacity:0.035;
+}
+.dv-scan{
+  position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--dv-c,#22D3EE),transparent);
+  opacity:0.4;top:-2px;animation:dvScan 2.8s linear infinite;
+}
+@keyframes dvScan{0%{top:-2px;}100%{top:calc(100% + 2px);}}
+.dv-br{position:absolute;width:14px;height:14px;}
+.dv-br.tl{top:10px;left:10px;border-top:2px solid var(--dv-c,#22D3EE);border-left:2px solid var(--dv-c,#22D3EE);}
+.dv-br.tr{top:10px;right:10px;border-top:2px solid var(--dv-c,#22D3EE);border-right:2px solid var(--dv-c,#22D3EE);}
+.dv-br.bl{bottom:38px;left:10px;border-bottom:2px solid var(--dv-c,#22D3EE);border-left:2px solid var(--dv-c,#22D3EE);}
+.dv-br.br2{bottom:38px;right:10px;border-bottom:2px solid var(--dv-c,#22D3EE);border-right:2px solid var(--dv-c,#22D3EE);}
+.dv-face-oval{
+  position:relative;z-index:1;
+  border:1.5px solid var(--dv-c,#22D3EE);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  padding:14px 18px;
+  box-shadow:0 0 22px var(--dv-ca,rgba(34,211,238,0.12)),inset 0 0 16px rgba(0,0,0,0.4);
+}
+.dv-eyes{display:flex;align-items:center;}
+.dv-eye{
+  background:var(--dv-c,#22D3EE);
+  box-shadow:0 0 7px var(--dv-c,#22D3EE),0 0 18px var(--dv-c,#22D3EE);
+  animation:dvBlink 4.5s ease-in-out infinite;
+}
+@keyframes dvBlink{0%,87%,100%{transform:scaleY(1);}92%{transform:scaleY(0.08);}}
+.dv-mouth{border-bottom:2px solid var(--dv-c,#22D3EE);border-radius:0 0 20px 20px;opacity:0.7;}
+.dv-bar{
+  position:absolute;bottom:0;left:0;right:0;z-index:2;
+  background:rgba(0,0,0,0.8);backdrop-filter:blur(4px);
+  padding:8px 10px;text-align:center;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+.dv-bar-name{font-family:'Outfit',sans-serif;font-size:13px;font-weight:800;color:var(--dv-c,#22D3EE);}
+.dv-bar-role{font-size:10px;color:rgba(255,255,255,0.35);margin-top:1px;}
+.dv-pulse{
+  position:absolute;width:60px;height:60px;border-radius:50%;
+  border:1px solid var(--dv-c,#22D3EE);opacity:0;
+  animation:dvPulse 3s ease-out infinite;
+}
+.dv-pulse.p2{animation-delay:1.5s;}
+@keyframes dvPulse{0%{transform:scale(0.7);opacity:0.25;}100%{transform:scale(2.2);opacity:0;}}
+
+/* ── WISH CREATE ── */
+.wish-create-overlay{align-items:flex-end;}
+.wish-create-sheet{
+  width:100%;background:var(--bg2);border-top:1px solid var(--border);
+  border-radius:28px 28px 0 0;padding:16px 20px 36px;
+  max-height:84%;overflow-y:auto;
+  animation:slideUp .35s cubic-bezier(.4,0,.2,1);scrollbar-width:none;
+}
+.wish-create-sheet::-webkit-scrollbar{display:none;}
+.w-step{display:none;}
+.w-step.on{display:block;}
+.w-step-hd{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;color:var(--text);text-align:center;margin-bottom:6px;}
+.w-step-sub{font-size:12px;color:var(--text3);text-align:center;margin-bottom:16px;line-height:1.5;}
+.w-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.w-sugg{
+  background:var(--bg3);border:1px solid var(--border);color:var(--text2);
+  font-size:12px;font-weight:600;padding:6px 14px;border-radius:100px;cursor:pointer;transition:all .2s;
+}
+.w-sugg:active{background:rgba(99,102,241,0.12);border-color:var(--border2);color:var(--primary2);}
+.w-textarea{
+  width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:16px;
+  padding:14px 16px;font-size:14px;color:var(--text);outline:none;resize:none;height:100px;
+  font-family:'Noto Sans SC',sans-serif;transition:border-color .2s;line-height:1.6;
+}
+.w-textarea:focus{border-color:var(--primary);}
+.w-textarea::placeholder{color:var(--text3);}
+.w-char-row{text-align:right;font-size:11px;color:var(--text3);margin:4px 0 14px;}
+.w-dur-lbl{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:10px;}
+.w-dur-row{display:flex;gap:10px;margin-bottom:18px;}
+.w-dur-btn{
+  flex:1;padding:11px;text-align:center;background:var(--bg3);border:1px solid var(--border);
+  border-radius:12px;font-size:13px;font-weight:700;color:var(--text2);cursor:pointer;transition:all .2s;
+}
+.w-dur-btn.on{border-color:var(--primary);color:var(--primary2);background:rgba(99,102,241,0.1);}
+.w-gen-btn{
+  width:100%;background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;font-size:14px;font-weight:800;
+  padding:14px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:var(--glow);margin-bottom:10px;transition:opacity .2s;
+}
+.w-gen-btn:disabled{opacity:0.35;cursor:not-allowed;box-shadow:none;}
+.w-cancel-btn{width:100%;background:none;border:none;color:var(--text3);font-size:13px;cursor:pointer;padding:10px;}
+/* step 2 generating */
+.w-gen-area{text-align:center;padding:24px 0;}
+.w-gen-icon{font-size:60px;animation:wgPulse 1.5s ease-in-out infinite;}
+@keyframes wgPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.w-gen-title{font-family:'Outfit',sans-serif;font-size:17px;font-weight:800;color:var(--text);margin:14px 0 16px;}
+.w-gen-steps-list{margin-bottom:16px;text-align:left;}
+.w-gen-step{
+  font-size:12px;color:var(--text3);padding:5px 0;
+  opacity:0.3;transition:all .4s;display:flex;align-items:center;gap:10px;
+}
+.w-gen-step::before{content:'○';}
+.w-gen-step.lit{opacity:1;color:var(--primary2);}
+.w-gen-step.lit::before{content:'●';color:var(--primary2);}
+.w-prog-wrap{background:var(--bg3);border-radius:100px;height:4px;overflow:hidden;}
+.w-prog-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--cyan));border-radius:100px;width:0;transition:width .5s ease;}
+/* step 3 preview */
+.w-prev-card{
+  border-radius:20px;padding:20px;margin-bottom:16px;
+  min-height:160px;display:flex;flex-direction:column;justify-content:space-between;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.w-prev-emoji{font-size:36px;margin:6px 0;}
+.w-prev-text{color:#fff;font-size:14px;font-weight:500;line-height:1.6;text-shadow:0 1px 4px rgba(0,0,0,0.4);}
+.w-prev-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.w-action-row{display:flex;gap:10px;margin-bottom:10px;}
+.w-regen-btn{
+  flex:1;background:var(--bg3);border:1px solid var(--border);
+  color:var(--text2);font-size:13px;font-weight:700;padding:13px;border-radius:100px;cursor:pointer;
+}
+.w-publish-btn{
+  flex:2;background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;font-size:13px;font-weight:800;
+  padding:13px;border-radius:100px;border:none;cursor:pointer;box-shadow:var(--glow);
+}
+
+/* ══════════════════════════════════════
+   登录 OVERLAY
+══════════════════════════════════════ */
+.login-overlay{align-items:flex-end;}
+.login-sheet{
+  width:100%;background:linear-gradient(180deg,#0f0820 0%,#0a0418 100%);
+  border:1px solid var(--border);
+  border-top:1px solid rgba(167,139,250,0.4);
+  border-radius:28px 28px 0 0;
+  padding:28px 24px 36px;
+  animation:slideUp .35s cubic-bezier(.4,0,.2,1);
+  position:relative;
+}
+.login-sheet::before{
+  content:'';position:absolute;top:-1px;left:30%;right:30%;height:2px;
+  background:linear-gradient(90deg,transparent,#A78BFA,transparent);
+  filter:blur(2px);
+}
+.login-hd{
+  text-align:center;margin-bottom:20px;
+}
+.login-logo{
+  font-family:'Outfit',sans-serif;
+  font-size:28px;font-weight:900;letter-spacing:-1px;
+  background:linear-gradient(135deg,var(--cyan),var(--primary2),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:6px;
+}
+.login-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.login-sub{font-size:12px;color:var(--text3);}
+.login-form{display:flex;flex-direction:column;gap:12px;margin-bottom:16px;}
+.login-input-wrap{position:relative;}
+.login-input{
+  width:100%;background:var(--bg3);
+  border:1.5px solid var(--border);
+  border-radius:14px;padding:14px 16px;
+  font-size:15px;color:var(--text);outline:none;
+  font-family:'Outfit',sans-serif;letter-spacing:.5px;
+  transition:border-color .2s;
+}
+.login-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,0.12);}
+.login-input::placeholder{color:var(--text3);font-family:'Noto Sans SC',sans-serif;letter-spacing:0;}
+.login-prefix{
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  color:var(--text2);font-size:14px;font-weight:600;
+  font-family:'Outfit',sans-serif;
+  pointer-events:none;
+}
+.login-input.has-prefix{padding-left:48px;}
+.login-otp-wrap{display:flex;gap:10px;}
+.login-otp-input{flex:1;}
+.login-otp-btn{
+  background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.3);
+  color:var(--primary2);font-size:13px;font-weight:700;
+  padding:0 18px;border-radius:14px;cursor:pointer;white-space:nowrap;
+  transition:all .2s;
+}
+.login-otp-btn:disabled{opacity:0.5;cursor:not-allowed;}
+.login-otp-btn:not(:disabled):hover{background:rgba(99,102,241,0.2);}
+.login-agree{
+  display:flex;align-items:flex-start;gap:8px;margin:12px 0 16px;
+  font-size:11px;color:var(--text2);line-height:1.6;
+}
+.login-checkbox{
+  width:14px;height:14px;border-radius:3px;
+  border:1.5px solid var(--border);background:var(--bg3);
+  cursor:pointer;flex-shrink:0;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;color:transparent;transition:all .2s;
+}
+.login-checkbox.on{background:linear-gradient(135deg,var(--primary),var(--primary3));color:#fff;border-color:var(--primary);}
+.login-agree a{color:var(--primary2);text-decoration:underline;}
+.login-submit{
+  width:100%;
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;font-size:15px;font-weight:800;
+  padding:15px;border-radius:14px;border:none;cursor:pointer;
+  box-shadow:var(--glow);letter-spacing:.5px;
+}
+.login-submit:disabled{opacity:0.4;box-shadow:none;cursor:not-allowed;}
+.login-cancel{
+  width:100%;background:transparent;color:var(--text3);
+  font-size:13px;padding:12px;border:none;cursor:pointer;margin-top:8px;
+}
+
+/* ══════════════════════════════════════
+   兴趣标签 SCREEN
+══════════════════════════════════════ */
+.tags-layout{display:flex;flex:1;overflow:hidden;}
+.tags-side{
+  width:88px;flex-shrink:0;
+  background:var(--bg2);border-right:1px solid var(--border);
+  overflow-y:auto;scrollbar-width:none;
+}
+.tags-side::-webkit-scrollbar{display:none;}
+.tag-cat{
+  padding:18px 8px;text-align:center;cursor:pointer;
+  font-size:13px;font-weight:600;color:var(--text2);
+  border-left:3px solid transparent;transition:all .2s;
+  position:relative;
+}
+.tag-cat.active{
+  background:linear-gradient(90deg,rgba(99,102,241,0.15),transparent);
+  color:var(--text);font-weight:800;
+  border-left-color:var(--primary);
+}
+.tag-cat.active::after{
+  content:'';position:absolute;left:8px;right:8px;bottom:8px;
+  height:2px;border-radius:1px;
+  background:linear-gradient(90deg,var(--primary2),transparent);
+}
+.tags-main{
+  flex:1;overflow-y:auto;scrollbar-width:none;padding:14px 12px 100px;
+}
+.tags-main::-webkit-scrollbar{display:none;}
+.tag-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;
+}
+.tag-item{
+  aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;
+  cursor:pointer;background:var(--bg3);
+  border:2px solid transparent;transition:all .2s;
+}
+.tag-item:active{transform:scale(0.95);}
+.tag-item.selected{
+  border-color:var(--primary);
+  box-shadow:0 0 0 1px var(--primary),var(--glow);
+}
+.tag-item.selected::after{
+  content:'✓';position:absolute;top:4px;right:4px;
+  width:18px;height:18px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;font-size:11px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;z-index:3;
+  box-shadow:0 2px 6px rgba(0,0,0,0.5);
+}
+.tag-bg{
+  position:absolute;inset:0;width:100%;height:100%;
+  background-size:cover;background-position:center;
+  filter:brightness(0.55);
+}
+.tag-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,0.55) 100%);
+}
+.tag-label{
+  position:absolute;left:0;right:0;bottom:8px;text-align:center;
+  color:#fff;font-size:13px;font-weight:800;letter-spacing:.5px;
+  text-shadow:0 1px 4px rgba(0,0,0,0.8);
+  z-index:2;
+}
+.tag-bottom-bar{
+  position:absolute;left:88px;right:0;bottom:0;
+  background:rgba(8,12,24,0.95);backdrop-filter:blur(10px);
+  border-top:1px solid var(--border);
+  padding:12px 16px;display:flex;align-items:center;gap:12px;
+}
+.tag-count{
+  font-size:12px;color:var(--text2);
+}
+.tag-count strong{color:var(--primary2);font-family:'Outfit',sans-serif;font-size:15px;font-weight:900;}
+.tag-save-btn{
+  flex:1;
+  background:linear-gradient(135deg,var(--primary),var(--primary3));
+  color:#fff;font-size:13px;font-weight:800;
+  padding:11px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:var(--glow);
+}
+
+/* ══════════════════════════════════════
+   线下活动报名 SCREEN（H5落地页）
+══════════════════════════════════════ */
+.signup-content{
+  flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:90px;
+  background:#0a0418;
+}
+.signup-content::-webkit-scrollbar{display:none;}
+.signup-back{
+  position:absolute;top:14px;left:14px;z-index:10;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:20px;cursor:pointer;
+  border:1px solid rgba(255,255,255,0.15);
+}
+
+/* 活动首屏 banner */
+.signup-banner{
+  position:relative;padding:50px 22px 28px;
+  min-height:240px;
+  background:
+    linear-gradient(180deg,rgba(167,139,250,0.18) 0%,rgba(244,114,182,0.10) 50%,rgba(8,4,24,1) 100%),
+    radial-gradient(ellipse at top,#3a1840 0%,#150828 60%,#0a0418 100%);
+  overflow:hidden;
+}
+.signup-banner::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(2px 2px at 12% 18%,rgba(255,255,255,0.7),transparent),
+    radial-gradient(1.5px 1.5px at 38% 32%,rgba(244,114,182,0.7),transparent),
+    radial-gradient(2px 2px at 72% 22%,rgba(255,255,255,0.6),transparent),
+    radial-gradient(1.5px 1.5px at 88% 48%,rgba(167,139,250,0.7),transparent),
+    radial-gradient(1px 1px at 25% 62%,rgba(34,211,238,0.6),transparent),
+    radial-gradient(2px 2px at 60% 78%,rgba(255,255,255,0.5),transparent);
+  pointer-events:none;
+}
+.signup-banner-tag{
+  display:inline-block;
+  background:rgba(244,114,182,0.18);
+  border:1px solid rgba(244,114,182,0.4);
+  color:#F9A8D4;font-size:11px;font-weight:700;
+  padding:5px 14px;border-radius:100px;
+  letter-spacing:1px;margin-bottom:14px;
+  backdrop-filter:blur(8px);
+  position:relative;z-index:1;
+}
+.signup-banner-title{
+  position:relative;z-index:1;
+  font-family:'Outfit',sans-serif;
+  font-size:26px;font-weight:900;line-height:1.25;
+  background:linear-gradient(135deg,#fff 0%,#F9A8D4 60%,#A78BFA 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:8px;letter-spacing:-0.5px;
+}
+.signup-banner-sub{
+  position:relative;z-index:1;
+  font-size:14px;color:rgba(255,255,255,0.65);font-weight:400;line-height:1.5;
+}
+
+/* 活动核心信息 */
+.signup-section{
+  padding:24px 18px 8px;
+}
+.signup-section-title{
+  font-family:'Outfit',sans-serif;
+  font-size:17px;font-weight:800;color:#fff;
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.signup-section-title::before{
+  content:'';width:3px;height:16px;border-radius:2px;
+  background:linear-gradient(180deg,#F472B6,#A78BFA);
+}
+.info-card{
+  background:linear-gradient(135deg,rgba(255,255,255,0.04) 0%,rgba(167,139,250,0.06) 100%);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px;padding:18px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.info-row{
+  display:flex;gap:12px;align-items:flex-start;
+}
+.info-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,rgba(167,139,250,0.18),rgba(244,114,182,0.12));
+  border:1px solid rgba(167,139,250,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+.info-text{flex:1;min-width:0;}
+.info-label{font-size:11px;color:var(--text3);margin-bottom:3px;letter-spacing:.5px;}
+.info-value{font-size:13px;color:var(--text);font-weight:600;line-height:1.5;word-break:break-all;}
+.info-value-strong{
+  font-family:'Outfit',sans-serif;font-size:15px;font-weight:800;
+  background:linear-gradient(90deg,#F472B6,#A78BFA);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.info-action{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:100px;
+  background:rgba(34,211,238,0.12);
+  border:1px solid rgba(34,211,238,0.3);
+  color:var(--cyan2);font-size:11px;font-weight:700;
+  margin-left:8px;cursor:pointer;
+}
+.fee-block{
+  background:rgba(0,0,0,0.25);border-radius:12px;padding:12px;
+  margin-top:6px;
+}
+.fee-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;}
+.fee-row:last-child{margin-bottom:0;}
+.fee-label{color:var(--text3);}
+.fee-val{color:var(--text);font-weight:600;}
+.flow-list{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.flow-item{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;
+}
+.flow-time{
+  font-family:'Outfit',sans-serif;font-size:13px;font-weight:800;
+  color:var(--cyan2);min-width:48px;flex-shrink:0;
+}
+.flow-content{flex:1;}
+.flow-event{font-size:13px;color:var(--text);font-weight:700;}
+.flow-desc{font-size:11px;color:var(--text2);margin-top:2px;line-height:1.5;}
+
+/* 活动亮点 */
+.highlight-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.hl-card{
+  border-radius:14px;padding:14px 12px;text-align:center;
+  border:1px solid rgba(255,255,255,0.08);
+  background:linear-gradient(180deg,rgba(99,102,241,0.10),rgba(99,102,241,0.02));
+}
+.hl-card.c2{background:linear-gradient(180deg,rgba(244,114,182,0.10),rgba(244,114,182,0.02));}
+.hl-card.c3{background:linear-gradient(180deg,rgba(34,211,238,0.10),rgba(34,211,238,0.02));}
+.hl-card.c4{background:linear-gradient(180deg,rgba(167,139,250,0.10),rgba(167,139,250,0.02));}
+.hl-emoji{font-size:30px;margin-bottom:6px;}
+.hl-title{font-size:13px;font-weight:800;color:var(--text);margin-bottom:3px;}
+.hl-desc{font-size:11px;color:var(--text2);line-height:1.5;}
+
+/* 品牌信任与合规 */
+.brand-card{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:18px;padding:16px;
+}
+.brand-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px dashed var(--border);
+}
+.brand-row:last-child{border-bottom:none;}
+.brand-label{font-size:12px;color:var(--text2);}
+.brand-value{font-size:13px;color:var(--text);font-weight:600;display:flex;align-items:center;gap:8px;}
+.copy-btn{
+  background:rgba(167,139,250,0.15);border:1px solid rgba(167,139,250,0.3);
+  color:#A78BFA;font-size:11px;font-weight:700;
+  padding:3px 10px;border-radius:100px;cursor:pointer;
+}
+.call-btn{
+  background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.3);
+  color:#34D399;font-size:11px;font-weight:700;
+  padding:3px 10px;border-radius:100px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.compliance-text{
+  font-size:11px;color:var(--text3);line-height:1.7;
+  margin-top:14px;padding-top:14px;border-top:1px solid var(--border);
+}
+
+/* 悬浮报名按钮 */
+.signup-cta-bar{
+  position:absolute;bottom:0;left:0;right:0;z-index:15;
+  background:rgba(8,4,24,0.95);backdrop-filter:blur(20px);
+  border-top:1px solid rgba(167,139,250,0.25);
+  padding:12px 18px 18px;
+  display:flex;align-items:center;gap:14px;
+}
+.signup-cta-info{flex:1;}
+.signup-cta-spots{
+  font-size:11px;color:var(--text2);margin-bottom:2px;
+}
+.signup-cta-spots strong{color:#F9A8D4;font-weight:800;}
+.signup-cta-price{
+  font-family:'Outfit',sans-serif;font-size:18px;font-weight:900;
+  background:linear-gradient(90deg,#F472B6,#A78BFA);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.signup-cta-price span{font-size:11px;font-weight:400;color:var(--text3);}
+.signup-cta-btn{
+  background:linear-gradient(135deg,#F472B6,#A78BFA);
+  color:#fff;font-size:14px;font-weight:800;letter-spacing:.5px;
+  padding:13px 28px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(167,139,250,0.4);
+}
+.signup-cta-btn:disabled{
+  background:#3a3a3a;color:var(--text3);box-shadow:none;cursor:not-allowed;
+}
+
+/* 报名表单 OVERLAY */
+.signup-form-overlay{align-items:flex-end;}
+.signup-form-sheet{
+  width:100%;max-height:88%;
+  background:linear-gradient(180deg,#0d0820 0%,#08041a 100%);
+  border:1px solid rgba(167,139,250,0.25);
+  border-bottom:none;
+  border-radius:24px 24px 0 0;
+  display:flex;flex-direction:column;
+  animation:slideUp .35s cubic-bezier(.4,0,.2,1);
+}
+.form-sheet-header{
+  padding:18px 20px 14px;flex-shrink:0;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.form-sheet-title{
+  font-family:'Outfit',sans-serif;
+  font-size:17px;font-weight:800;color:var(--text);
+}
+.form-sheet-close{
+  font-size:22px;color:var(--text3);cursor:pointer;
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg3);
+}
+.form-sheet-body{
+  flex:1;overflow-y:auto;scrollbar-width:none;
+  padding:18px 20px;
+}
+.form-sheet-body::-webkit-scrollbar{display:none;}
+.form-field{margin-bottom:16px;}
+.form-label{
+  display:block;font-size:12px;font-weight:700;color:var(--text);margin-bottom:7px;
+}
+.form-label .required{color:#F87171;margin-left:2px;}
+.form-input{
+  width:100%;background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:12px;padding:12px 14px;font-size:14px;color:var(--text);
+  outline:none;font-family:'Noto Sans SC',sans-serif;
+  transition:border-color .2s;
+}
+.form-input:focus{border-color:var(--primary);}
+.form-input.error{border-color:#F87171;background:rgba(248,113,113,0.05);}
+.form-textarea{resize:none;height:80px;line-height:1.5;}
+.form-select-wrap{position:relative;}
+.form-select{
+  width:100%;background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:12px;padding:12px 14px;font-size:14px;color:var(--text);
+  outline:none;-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%2394A3B8' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;
+}
+.radio-row{display:flex;gap:8px;flex-wrap:wrap;}
+.radio-pill{
+  background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:100px;padding:8px 16px;
+  font-size:13px;color:var(--text2);cursor:pointer;
+  transition:all .2s;
+}
+.radio-pill.on{
+  background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(167,139,250,0.15));
+  border-color:var(--primary);color:var(--primary2);font-weight:700;
+}
+.form-char-count{font-size:11px;color:var(--text3);text-align:right;margin-top:4px;}
+.form-agreement{
+  display:flex;align-items:flex-start;gap:8px;
+  background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:12px;padding:12px 14px;margin:8px 0 4px;
+  font-size:11px;line-height:1.7;color:var(--text2);
+  cursor:pointer;
+}
+.form-agreement.error{border-color:#F87171;animation:shake .35s ease-in-out;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+.form-agreement a{color:var(--primary2);text-decoration:underline;}
+.form-submit-bar{
+  padding:14px 20px 22px;border-top:1px solid var(--border);
+  background:rgba(8,4,24,0.98);flex-shrink:0;
+}
+.form-submit-btn{
+  width:100%;
+  background:linear-gradient(135deg,#F472B6,#A78BFA);
+  color:#fff;font-size:15px;font-weight:800;letter-spacing:.5px;
+  padding:14px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(167,139,250,0.4);
+}
+
+/* 报名成功 modal */
+.signup-success-modal{align-items:center;justify-content:center;padding:20px;}
+.success-box{
+  width:100%;max-width:340px;
+  background:linear-gradient(180deg,#1a0a30 0%,#0d0420 100%);
+  border:1px solid rgba(167,139,250,0.4);
+  border-radius:24px;padding:32px 24px 24px;text-align:center;
+  animation:fadeZoom .35s cubic-bezier(.4,0,.2,1);
+  position:relative;overflow:hidden;
+}
+.success-box::before{
+  content:'';position:absolute;top:-40px;left:-40px;right:-40px;height:80px;
+  background:radial-gradient(ellipse,rgba(167,139,250,0.4),transparent 70%);
+}
+.success-icon{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,#F472B6,#A78BFA);
+  display:flex;align-items:center;justify-content:center;
+  font-size:34px;margin:0 auto 16px;
+  box-shadow:0 0 30px rgba(167,139,250,0.5);
+  position:relative;z-index:1;
+}
+.success-title{
+  font-size:20px;font-weight:800;color:#fff;margin-bottom:8px;position:relative;z-index:1;
+}
+.success-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:18px;position:relative;z-index:1;}
+.success-info-card{
+  background:rgba(0,0,0,0.3);border:1px solid var(--border);
+  border-radius:14px;padding:14px;margin-bottom:18px;text-align:left;
+}
+.success-info-row{
+  display:flex;justify-content:space-between;font-size:12px;
+  margin-bottom:8px;
+}
+.success-info-row:last-child{margin-bottom:0;}
+.success-info-row .lbl{color:var(--text3);}
+.success-info-row .val{color:var(--text);font-weight:600;}
+.success-actions{display:flex;gap:10px;}
+.success-share-btn{
+  flex:1;background:linear-gradient(135deg,#F472B6,#A78BFA);
+  color:#fff;font-size:13px;font-weight:800;
+  padding:12px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:0 4px 12px rgba(167,139,250,0.35);
+}
+.success-cancel-btn{
+  background:transparent;color:var(--text3);
+  font-size:13px;font-weight:600;
+  padding:12px 22px;border-radius:100px;border:1px solid var(--border);cursor:pointer;
+}
+
+/* 分享海报 */
+.share-poster-modal{align-items:center;justify-content:center;padding:20px;flex-direction:column;}
+.share-poster{
+  width:100%;max-width:300px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,#1a0a30 0%,#3a1a40 50%,#0d0420 100%);
+  border:1px solid rgba(167,139,250,0.3);
+  position:relative;animation:fadeZoom .35s cubic-bezier(.4,0,.2,1);
+}
+.share-poster-hd{
+  padding:18px;text-align:center;position:relative;
+  background:radial-gradient(ellipse at top,rgba(244,114,182,0.25),transparent 70%);
+}
+.share-poster-tag{
+  display:inline-block;background:rgba(244,114,182,0.2);
+  border:1px solid rgba(244,114,182,0.4);color:#F9A8D4;
+  font-size:9px;font-weight:700;padding:3px 10px;border-radius:100px;
+  margin-bottom:8px;letter-spacing:1px;
+}
+.share-poster-title{
+  font-family:'Outfit',sans-serif;font-size:18px;font-weight:900;
+  background:linear-gradient(135deg,#fff,#F9A8D4,#A78BFA);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1.3;
+}
+.share-poster-body{padding:0 18px 18px;}
+.share-poster-info{
+  background:rgba(0,0,0,0.3);border-radius:12px;padding:12px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.share-poster-info-row{display:flex;gap:8px;font-size:11px;color:rgba(255,255,255,0.85);}
+.share-poster-info-row span:first-child{color:rgba(255,255,255,0.5);width:50px;}
+.share-poster-foot{
+  background:rgba(0,0,0,0.4);padding:14px 18px;
+  display:flex;align-items:center;gap:12px;
+  border-top:1px dashed rgba(255,255,255,0.1);
+}
+.share-poster-qr{
+  width:54px;height:54px;background:#fff;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;
+}
+.share-poster-foot-text{flex:1;font-size:10px;color:rgba(255,255,255,0.6);line-height:1.5;}
+.share-poster-foot-text strong{color:#F9A8D4;}
+.share-actions{display:flex;gap:10px;margin-top:16px;width:100%;max-width:300px;}
+.share-action-btn{
+  flex:1;background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);color:#fff;
+  font-size:13px;font-weight:700;padding:12px;border-radius:100px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.share-action-btn.primary{
+  background:linear-gradient(135deg,#F472B6,#A78BFA);
+  border-color:transparent;
+  box-shadow:0 4px 12px rgba(167,139,250,0.35);
+}
+
+/* TOAST */
+.toast{
+  position:absolute;bottom:88px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:rgba(13,18,37,0.95);border:1px solid var(--border);color:var(--text);
+  font-size:12px;font-weight:600;padding:9px 18px;border-radius:100px;
+  white-space:nowrap;backdrop-filter:blur(12px);z-index:300;
+  opacity:0;transition:all .3s;pointer-events:none;
+  box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="phone-shell">
+
+  <!-- STATUS BAR -->
+  <div class="status-bar" id="statusBar">
+    <div class="time" id="clockTime">9:41</div>
+    <div class="icons">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="4" width="2.5" height="8" rx="1"/><rect x="4" y="2.5" width="2.5" height="9.5" rx="1"/><rect x="8" y="0.5" width="2.5" height="11.5" rx="1"/><rect x="12" y="1" width="2.5" height="11" rx="1" opacity="0.25"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2C5.2 2 2.7 3.2 1 5.2L0 4C1.9 1.5 4.8 0 8 0s6.1 1.5 8 4l-1 1.2C13.3 3.2 10.8 2 8 2z"/><path d="M8 5c-1.7 0-3.2.7-4.3 1.8L2.7 5.6C4.1 4.1 5.9 3 8 3s3.9 1.1 5.3 2.6L12.3 6.8C11.2 5.7 9.7 5 8 5z"/><circle cx="8" cy="10" r="2"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12" fill="currentColor"><rect x="0" y="1" width="22" height="10" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="1.5" y="2.5" width="17" height="7" rx="1.5"/><path d="M23.5 4.5v3c1.1-.5 1.1-2.5 0-3z"/></svg>
+    </div>
+  </div>
+
+  <!-- ═══════════ HOME SCREEN ═══════════ -->
+  <div class="screen active" id="homeScreen">
+    <div class="screen-content">
+      <div class="home-header">
+        <div class="home-logo">Udupai</div>
+        <div class="home-actions">
+          <button class="icon-btn" onclick="actGuard(()=>showToast('🔔 暂无新通知'))">🔔</button>
+          <button class="icon-btn" onclick="actGuard(()=>showToast('💬 私信列表'))">💬</button>
+        </div>
+      </div>
+
+      <!-- BANNER -->
+      <div class="banner-wrap">
+        <div class="banner-track" id="bannerTrack">
+          <div class="banner-slide">
+            <img class="banner-bg" src="https://images.unsplash.com/photo-1519817650390-64a993f8e0cf?w=800&h=400&fit=crop" alt="">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+              <div><span class="banner-tag">关于我们</span></div>
+              <div class="banner-title">AI 红娘 · 智慧牵线<br>让缘分更精准</div>
+              <div class="banner-sub">Udupai — 遇对了，爱对了</div>
+            </div>
+          </div>
+          <div class="banner-slide">
+            <img class="banner-bg" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=400&fit=crop" alt="">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+              <div><span class="banner-tag">活动预告</span></div>
+              <div class="banner-title">五一脱单派对<br>城市精英相亲会</div>
+              <div class="banner-sub">5月1日 · 三里屯 · 限额50人</div>
+            </div>
+          </div>
+          <div class="banner-slide">
+            <img class="banner-bg" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=400&fit=crop" alt="">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+              <div><span class="banner-tag">新功能</span></div>
+              <div class="banner-title">许愿池正式上线<br>写下你的理想型</div>
+              <div class="banner-sub">AI 自动生成专属愿望卡</div>
+            </div>
+          </div>
+        </div>
+        <div class="banner-dots">
+          <div class="dot active" id="dot0"></div>
+          <div class="dot" id="dot1"></div>
+          <div class="dot" id="dot2"></div>
+        </div>
+      </div>
+
+      <!-- SECTION TABS -->
+      <div class="section-tabs">
+        <button class="tab-btn active" onclick="switchSection(0,this)">💘 相亲广场</button>
+        <button class="tab-btn" onclick="switchSection(1,this)">🌆 都市慢遇</button>
+        <button class="tab-btn" onclick="switchSection(2,this)">🌊 许愿池</button>
+      </div>
+
+      <!-- ── 相亲广场 ── -->
+      <div class="section-panel active" id="panel0">
+        <div class="section-hd">
+          <div class="section-hd-title">今日推荐</div>
+          <div class="section-hd-more" onclick="actGuard(()=>showToast('查看更多 →'))">查看全部</div>
+        </div>
+        <div class="match-grid">
+          <div class="match-card">
+            <div class="match-card-img">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=400&fit=crop&crop=faces" alt="小雨">
+              <div class="verify-badge">✓ 已实名</div>
+              <div class="online-dot"></div>
+            </div>
+            <div class="match-card-body">
+              <div class="match-name">小雨 · 26岁</div>
+              <div class="match-meta">北京 · 硕士 · 互联网</div>
+              <div class="match-tags"><div class="tag">爱旅行</div><div class="tag">健身达人</div></div>
+            </div>
+            <div class="match-card-footer">
+              <button class="btn-ai" onclick="navigateTo('aiScreen')">咨询红娘</button>
+              <button class="btn-like" onclick="likeBtn(this)">🤍</button>
+            </div>
+          </div>
+          <div class="match-card">
+            <div class="match-card-img">
+              <img src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=300&h=400&fit=crop&crop=faces" alt="婧宜">
+              <div class="verify-badge">✓ 已实名</div>
+            </div>
+            <div class="match-card-body">
+              <div class="match-name">婧宜 · 28岁</div>
+              <div class="match-meta">上海 · 博士 · 医疗</div>
+              <div class="match-tags"><div class="tag">读书</div><div class="tag">钢琴</div></div>
+            </div>
+            <div class="match-card-footer">
+              <button class="btn-ai" onclick="navigateTo('aiScreen')">咨询红娘</button>
+              <button class="btn-like" onclick="likeBtn(this)">🤍</button>
+            </div>
+          </div>
+          <div class="match-card">
+            <div class="match-card-img">
+              <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=300&h=400&fit=crop&crop=faces" alt="子墨">
+              <div class="verify-badge">✓ 已实名</div>
+              <div class="online-dot"></div>
+            </div>
+            <div class="match-card-body">
+              <div class="match-name">子墨 · 30岁</div>
+              <div class="match-meta">深圳 · 本科 · 金融</div>
+              <div class="match-tags"><div class="tag">马拉松</div><div class="tag">摄影</div></div>
+            </div>
+            <div class="match-card-footer">
+              <button class="btn-ai" onclick="navigateTo('aiScreen')">咨询红娘</button>
+              <button class="btn-like" onclick="likeBtn(this)">🤍</button>
+            </div>
+          </div>
+          <div class="match-card">
+            <div class="match-card-img">
+              <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=300&h=400&fit=crop&crop=faces" alt="林凯">
+              <div class="verify-badge">✓ 已实名</div>
+            </div>
+            <div class="match-card-body">
+              <div class="match-name">林凯 · 29岁</div>
+              <div class="match-meta">杭州 · 硕士 · 建筑</div>
+              <div class="match-tags"><div class="tag">设计</div><div class="tag">露营</div></div>
+            </div>
+            <div class="match-card-footer">
+              <button class="btn-ai" onclick="navigateTo('aiScreen')">咨询红娘</button>
+              <button class="btn-like" onclick="likeBtn(this)">🤍</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 都市慢遇 ── -->
+      <div class="section-panel" id="panel1">
+        <div class="section-hd">
+          <div class="section-hd-title">近期活动</div>
+          <div class="section-hd-more" onclick="actGuard(()=>showToast('查看全部活动'))">查看全部</div>
+        </div>
+        <div class="event-list">
+          <div class="event-card" onclick="openEventDetail(0)">
+            <div class="event-img">
+              <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=700&h=300&fit=crop" alt="相亲夜">
+              <div class="event-badge">🔥 即将截止</div>
+              <div class="event-spots">仅剩 8 位</div>
+            </div>
+            <div class="event-body">
+              <div class="event-title">五一城市精英相亲夜</div>
+              <div class="event-info">
+                <div class="event-info-item">📅 5月1日 19:30</div>
+                <div class="event-info-item">📍 北京·三里屯</div>
+                <div class="event-info-item">👥 男20女20</div>
+                <div class="event-info-item">🎯 25-35岁</div>
+              </div>
+            </div>
+            <div class="event-footer">
+              <div class="event-price">¥299 <span>/ 人</span></div>
+              <button class="btn-join" onclick="event.stopPropagation();openEventDetail(0)">查看详情</button>
+            </div>
+          </div>
+          <div class="event-card" onclick="openEventDetail(1)">
+            <div class="event-img">
+              <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=700&h=300&fit=crop" alt="户外徒步">
+              <div class="event-badge">🌿 新活动</div>
+              <div class="event-spots">仅剩 12 位</div>
+            </div>
+            <div class="event-body">
+              <div class="event-title">周末户外徒步 · 慢慢遇见你</div>
+              <div class="event-info">
+                <div class="event-info-item">📅 4月27日 9:00</div>
+                <div class="event-info-item">📍 上海·辰山植物园</div>
+                <div class="event-info-item">👥 20人小团</div>
+                <div class="event-info-item">🎯 24-32岁</div>
+              </div>
+            </div>
+            <div class="event-footer">
+              <div class="event-price">¥168 <span>/ 人</span></div>
+              <button class="btn-join" onclick="event.stopPropagation();openEventDetail(1)">查看详情</button>
+            </div>
+          </div>
+          <div class="event-card" onclick="openEventDetail(2)">
+            <div class="event-img">
+              <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&h=300&fit=crop" alt="咖啡读书">
+              <div class="event-badge">☕ 小众精品</div>
+              <div class="event-spots">仅剩 6 位</div>
+            </div>
+            <div class="event-body">
+              <div class="event-title">咖啡馆·读书相遇会</div>
+              <div class="event-info">
+                <div class="event-info-item">📅 4月26日 14:00</div>
+                <div class="event-info-item">📍 深圳·南山区</div>
+                <div class="event-info-item">👥 10人精品</div>
+                <div class="event-info-item">🎯 26-36岁</div>
+              </div>
+            </div>
+            <div class="event-footer">
+              <div class="event-price">¥128 <span>/ 人</span></div>
+              <button class="btn-join" onclick="event.stopPropagation();openEventDetail(2)">查看详情</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 许愿池 ── -->
+      <div class="section-panel" id="panel2">
+        <div class="wish-tabs">
+          <button class="wish-tab active" onclick="switchWishTab(0,this)">🌊 愿望卡</button>
+          <button class="wish-tab" onclick="switchWishTab(1,this)">🎰 盲盒捞取</button>
+          <button class="wish-tab" onclick="switchWishTab(2,this)">🌳 情绪树洞</button>
+        </div>
+        <div id="wishPanel0">
+          <div class="section-hd">
+            <div class="section-hd-title">他们的愿望</div>
+            <button class="btn-ghost" style="padding:7px 14px;font-size:12px" onclick="actGuard(openWishCreate)">✨ 发布我的愿望</button>
+          </div>
+          <div class="wish-cards-grid">
+            <div class="wish-card"><div class="wish-card-bg wc-1">
+              <div><div class="wish-ai-badge">AI CARD</div><div class="wish-emoji">🌅</div><div class="wish-text">想找个喜欢早起健身的人，周末一起骑行</div></div>
+              <div><div class="wish-card-tags"><div class="wish-card-tag">运动</div><div class="wish-card-tag">自律</div></div>
+              <div class="wish-footer"><div class="wish-timer">⏱ 剩22h</div><button class="wish-claim" onclick="actGuard(()=>showToast('🙋 已揭榜！'))">揭榜</button></div></div>
+            </div></div>
+            <div class="wish-card"><div class="wish-card-bg wc-2">
+              <div><div class="wish-ai-badge">AI CARD</div><div class="wish-emoji">🎵</div><div class="wish-text">寻找可以一起听爵士乐喝咖啡的灵魂</div></div>
+              <div><div class="wish-card-tags"><div class="wish-card-tag">音乐</div><div class="wish-card-tag">文艺</div></div>
+              <div class="wish-footer"><div class="wish-timer">⏱ 剩1d</div><button class="wish-claim" onclick="actGuard(()=>showToast('🙋 已揭榜！'))">揭榜</button></div></div>
+            </div></div>
+            <div class="wish-card"><div class="wish-card-bg wc-3">
+              <div><div class="wish-ai-badge">AI CARD</div><div class="wish-emoji">🌙</div><div class="wish-text">想找人一起深夜聊哲学，聊宇宙</div></div>
+              <div><div class="wish-card-tags"><div class="wish-card-tag">深度</div><div class="wish-card-tag">思考者</div></div>
+              <div class="wish-footer"><div class="wish-timer">⏱ 剩3d</div><button class="wish-claim" onclick="actGuard(()=>showToast('🙋 已揭榜！'))">揭榜</button></div></div>
+            </div></div>
+            <div class="wish-card"><div class="wish-card-bg wc-4">
+              <div><div class="wish-ai-badge">AI CARD</div><div class="wish-emoji">🌸</div><div class="wish-text">希望遇到能懂我沉默的人，不用说话就知道</div></div>
+              <div><div class="wish-card-tags"><div class="wish-card-tag">内敛</div><div class="wish-card-tag">默契</div></div>
+              <div class="wish-footer"><div class="wish-timer">⏱ 剩12h</div><button class="wish-claim" onclick="actGuard(()=>showToast('🙋 已揭榜！'))">揭榜</button></div></div>
+            </div></div>
+          </div>
+        </div>
+        <div id="wishPanel1" style="display:none">
+          <div class="gacha-section">
+            <div class="gacha-card" onclick="actGuard(openGacha)">
+              <div class="gacha-icon">🎰</div>
+              <div class="gacha-info"><div class="gacha-title">盲盒捞取</div><div class="gacha-sub">随机获得愿望卡或脱单好运语</div></div>
+              <div class="gacha-count chip">剩余 3次</div>
+            </div>
+            <div class="gacha-card" onclick="actGuard(()=>showToast('🔮 今日灵魂测算开始！'))">
+              <div class="gacha-icon">🔮</div>
+              <div class="gacha-info"><div class="gacha-title">AI 灵魂测算</div><div class="gacha-sub">今日测试：你的恋爱能量值</div></div>
+              <div class="gacha-count chip cyan">今日新</div>
+            </div>
+            <div class="gacha-card" onclick="actGuard(()=>showToast('🧩 MBTI 恋爱观测试开启'))">
+              <div class="gacha-icon">🧩</div>
+              <div class="gacha-info"><div class="gacha-title">MBTI 恋爱观测试</div><div class="gacha-sub">看看你和哪类人最配</div></div>
+              <div class="gacha-count chip pink">热门</div>
+            </div>
+          </div>
+        </div>
+        <div id="wishPanel2" style="display:none">
+          <div class="emotion-section">
+            <div class="emotion-post-btn" onclick="actGuard(()=>showToast('📝 打开投递窗口'))">
+              <span style="font-size:22px">🌳</span>
+              <div class="emotion-post-placeholder">说说此刻的心情...</div>
+              <span style="font-size:18px">🎵</span><span style="font-size:18px">📷</span>
+            </div>
+            <div class="emotion-feed">
+              <div class="emotion-card">
+                <div class="emotion-header">
+                  <div class="emotion-avatar">🐣</div>
+                  <div style="flex:1">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div class="emotion-user">匿名小鸟</div>
+                      <span class="chip" style="font-size:9px;padding:2px 7px">匿名</span>
+                    </div>
+                    <div class="emotion-time">今天 · 21:43</div>
+                  </div>
+                </div>
+                <div class="emotion-content">周五夜晚一个人走在街上，看着路灯的光，有点想念很久以前某个人说过的话。不伤心，就是有点惆怅。</div>
+                <div class="emotion-music">
+                  <span style="font-size:20px">🎵</span>
+                  <div style="flex:1"><div class="music-title">《城市之光》</div><div class="music-artist">李健</div></div>
+                  <span style="font-size:18px;cursor:pointer" onclick="actGuard(()=>showToast('▶ 正在播放'))">▶</span>
+                </div>
+                <div class="emotion-actions">
+                  <div class="emotion-action" onclick="actGuard(()=>showToast('❤️ 已共鸣'))">❤️ 3</div>
+                  <div class="emotion-action" onclick="actGuard(()=>showToast('💬 回复'))">💬 1</div>
+                  <div class="resonate-badge" onclick="actGuard(()=>showToast('✨ AI 为你们建立了隐身对话'))">AI共鸣连线</div>
+                </div>
+              </div>
+              <div class="emotion-card">
+                <div class="emotion-header">
+                  <div class="emotion-avatar">🦊</div>
+                  <div style="flex:1">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div class="emotion-user">匿名狐狸</div>
+                      <span class="chip" style="font-size:9px;padding:2px 7px">匿名</span>
+                    </div>
+                    <div class="emotion-time">今天 · 19:20</div>
+                  </div>
+                </div>
+                <div class="emotion-content">又加班到很晚。打开外卖 app 发现自己又要一个人吃饭。突然觉得如果有人说"等你回家"就好了。</div>
+                <div class="emotion-actions">
+                  <div class="emotion-action" onclick="actGuard(()=>showToast('❤️ 已共鸣'))">❤️ 12</div>
+                  <div class="emotion-action" onclick="actGuard(()=>showToast('💬 回复'))">💬 4</div>
+                  <div class="resonate-badge" onclick="actGuard(()=>showToast('✨ AI 为你们建立了隐身对话'))">AI共鸣连线</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /screen-content -->
+    <div class="bottom-nav">
+      <div class="nav-item active" onclick="navigateTo('homeScreen')"><div class="nav-icon">🏠</div><div class="nav-label">广场</div></div>
+      <div class="nav-item" onclick="navigateTo('aiScreen')"><div class="nav-icon">💌</div><div class="nav-label">红娘</div></div>
+      <div class="nav-center-btn" onclick="actGuard(()=>showToast('✨ 寻找有缘人 ...'))"><div class="nav-icon">✨</div><div class="nav-label">遇见</div></div>
+      <div class="nav-item" onclick="actGuard(()=>showToast('💬 暂无新消息'))"><div class="nav-icon">💬</div><div class="nav-label">消息</div></div>
+      <div class="nav-item" onclick="navigateTo('myScreen')"><div class="nav-icon">👤</div><div class="nav-label">我的</div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ EVENT DETAIL SCREEN ═══════════ -->
+  <div class="screen" id="eventDetailScreen">
+    <div style="flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:90px;" id="eventDetailContent">
+      <div class="detail-header">
+        <img id="detailImg" src="" alt="">
+        <div class="detail-header-overlay"></div>
+        <div class="detail-header-back" onclick="navigateTo('homeScreen');switchSection(1,document.querySelectorAll('.tab-btn')[1])">‹</div>
+        <div class="detail-header-share" onclick="showToast('🔗 已复制分享链接')">⬆</div>
+        <div class="detail-header-content">
+          <div class="detail-header-tags" id="detailTags"></div>
+          <div class="detail-title" id="detailTitle"></div>
+          <div class="detail-sub" id="detailSub"></div>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-info-grid" id="detailInfoGrid"></div>
+        <div class="detail-section-title">活动安排</div>
+        <div class="timeline" id="detailTimeline"></div>
+        <div class="detail-section-title">活动详情</div>
+        <div class="detail-desc" id="detailDesc"></div>
+        <div class="detail-section-title">主办方</div>
+        <div class="organizer-row">
+          <div class="organizer-avatar">🎪</div>
+          <div>
+            <div class="organizer-name">Udupai 活动中心</div>
+            <div class="organizer-tag">已认证主办方 · 已举办 48 场活动</div>
+          </div>
+          <button class="organizer-follow" onclick="showToast('✅ 已关注')">+ 关注</button>
+        </div>
+      </div>
+    </div>
+    <div class="detail-sticky-footer">
+      <div>
+        <div class="detail-footer-price" id="detailPrice">¥299 <span>/ 人</span></div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px" id="detailSpotsLeft">仅剩 8 个名额</div>
+      </div>
+      <button class="detail-register-btn" onclick="navigateTo('signupLandingScreen')">立即报名</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ AI MATCHMAKER SCREEN ═══════════ -->
+  <div class="screen" id="aiScreen">
+    <div class="screen-content" id="aiScreenContent">
+      <div id="matchmakerSelect">
+        <div class="ai-header">
+          <div class="ai-header-logo">Udupai</div>
+          <div class="ai-header-sub">懂你喜欢的，给你最爱的</div>
+        </div>
+        <div class="matchmaker-headline">选择你的<em>专属红娘</em><br>四位风格各异，AI 全程陪伴</div>
+        <div class="mk-stars-bg">
+        <div class="mk-grid">
+          <div class="mk-card neon-pink selected" id="mk0" onclick="selectMk(0)">
+            <div class="mk-avatar">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="bgGM" cx="50%" cy="50%" r="60%">
+                    <stop offset="0%" stop-color="#3a1340"/>
+                    <stop offset="100%" stop-color="#0d0418"/>
+                  </radialGradient>
+                  <linearGradient id="hairGM" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f8f4f0"/>
+                    <stop offset="100%" stop-color="#c0bcb8"/>
+                  </linearGradient>
+                  <linearGradient id="dressGM" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#dc2626"/>
+                    <stop offset="100%" stop-color="#7f1d1d"/>
+                  </linearGradient>
+                </defs>
+                <rect width="100" height="100" fill="url(#bgGM)"/>
+                <ellipse cx="50" cy="42" rx="20" ry="22" fill="#f5d4b5"/>
+                <path d="M30,42 C28,22 38,14 50,14 C62,14 72,22 70,42 C68,30 64,26 60,28 C58,20 52,18 50,22 C48,18 42,20 40,28 C36,26 32,30 30,42 Z" fill="url(#hairGM)"/>
+                <ellipse cx="42" cy="20" rx="3" ry="4" fill="#dc2626" opacity="0.85"/>
+                <ellipse cx="56" cy="18" rx="2.5" ry="3" fill="#dc2626" opacity="0.85"/>
+                <circle cx="43" cy="44" r="2" fill="#1a0d05"/>
+                <circle cx="57" cy="44" r="2" fill="#1a0d05"/>
+                <circle cx="43.5" cy="43.5" r="0.6" fill="#fff"/>
+                <circle cx="57.5" cy="43.5" r="0.6" fill="#fff"/>
+                <path d="M44,52 Q50,55 56,52" stroke="#a02929" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <ellipse cx="38" cy="48" rx="3" ry="2" fill="#f4a98a" opacity="0.5"/>
+                <ellipse cx="62" cy="48" rx="3" ry="2" fill="#f4a98a" opacity="0.5"/>
+                <path d="M28,75 L28,100 L72,100 L72,75 Q72,68 65,66 Q50,72 35,66 Q28,68 28,75 Z" fill="url(#dressGM)"/>
+                <path d="M50,66 L50,80 M44,72 L56,72" stroke="#fbbf24" stroke-width="0.6" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="mk-name-pill">干娘</div>
+            <div class="mk-desc">俺就是你的专属"脱单气氛组"！用热情幽默和爆梗破冰化解尴尬，凭着过来人的智慧给你实用相亲招～</div>
+            <div class="mk-divider"></div>
+            <div class="mk-price"><span class="mk-price-yen">¥</span>0.03</div>
+          </div>
+
+          <div class="mk-card neon-cyan" id="mk1" onclick="selectMk(1)">
+            <div class="mk-avatar">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="bgAH" cx="50%" cy="50%" r="60%">
+                    <stop offset="0%" stop-color="#0c2540"/>
+                    <stop offset="100%" stop-color="#040814"/>
+                  </radialGradient>
+                  <linearGradient id="hairAH" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#a16a4a"/>
+                    <stop offset="100%" stop-color="#6b3f25"/>
+                  </linearGradient>
+                  <linearGradient id="hoodAH" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f5f5f5"/>
+                    <stop offset="100%" stop-color="#c4c4c4"/>
+                  </linearGradient>
+                </defs>
+                <rect width="100" height="100" fill="url(#bgAH)"/>
+                <ellipse cx="50" cy="44" rx="18" ry="20" fill="#fad9b8"/>
+                <path d="M32,40 C30,22 40,16 50,16 C60,16 70,22 68,40 C66,32 60,28 56,28 L52,30 L48,28 L44,28 C40,28 34,32 32,40 Z" fill="url(#hairAH)"/>
+                <path d="M58,28 Q66,30 68,40 L66,32 Q62,30 58,30 Z" fill="#7d4a30"/>
+                <path d="M40,46 Q42,44 45,45" stroke="#3a2510" stroke-width="1" fill="none" stroke-linecap="round"/>
+                <path d="M55,45 Q58,44 60,46" stroke="#3a2510" stroke-width="1" fill="none" stroke-linecap="round"/>
+                <ellipse cx="42" cy="48" rx="2" ry="2.5" fill="#5a8fb8"/>
+                <ellipse cx="58" cy="48" rx="2" ry="2.5" fill="#5a8fb8"/>
+                <circle cx="42" cy="48" r="1" fill="#1a2940"/>
+                <circle cx="58" cy="48" r="1" fill="#1a2940"/>
+                <circle cx="42.4" cy="47.6" r="0.4" fill="#fff"/>
+                <circle cx="58.4" cy="47.6" r="0.4" fill="#fff"/>
+                <path d="M44,57 Q50,61 56,57" stroke="#a86954" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                <ellipse cx="38" cy="52" rx="2.5" ry="1.8" fill="#f4a98a" opacity="0.45"/>
+                <ellipse cx="62" cy="52" rx="2.5" ry="1.8" fill="#f4a98a" opacity="0.45"/>
+                <path d="M22,80 Q22,68 32,64 L32,72 Q32,76 36,76 L64,76 Q68,76 68,72 L68,64 Q78,68 78,80 L78,100 L22,100 Z" fill="url(#hoodAH)"/>
+                <path d="M28,68 Q28,56 40,52 L40,60 Q40,62 42,62 L58,62 Q60,62 60,60 L60,52 Q72,56 72,68 L72,64 Q60,66 50,66 Q40,66 28,64 Z" fill="#3a4a5e"/>
+              </svg>
+            </div>
+            <div class="mk-name-pill">阿淮</div>
+            <div class="mk-desc">我就像你的邻家弟弟，给你无条件情绪支持和直球式夸奖，做你的专属夸夸团与元气充电站～</div>
+            <div class="mk-divider"></div>
+            <div class="mk-price"><span class="mk-price-yen">¥</span>0.01</div>
+          </div>
+
+          <div class="mk-card neon-purple" id="mk2" onclick="selectMk(2)">
+            <div class="mk-avatar">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="bgLL" cx="50%" cy="50%" r="60%">
+                    <stop offset="0%" stop-color="#3a0a2a"/>
+                    <stop offset="100%" stop-color="#0a0414"/>
+                  </radialGradient>
+                  <linearGradient id="hairLL" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#1a1015"/>
+                    <stop offset="60%" stop-color="#2a1a25"/>
+                    <stop offset="100%" stop-color="#d946a8"/>
+                  </linearGradient>
+                </defs>
+                <rect width="100" height="100" fill="url(#bgLL)"/>
+                <path d="M22,55 C22,30 32,18 50,18 C68,18 78,30 78,55 L78,90 L72,86 Q72,70 70,60 L66,72 L62,62 L58,76 L54,60 L50,80 L46,60 L42,76 L38,62 L34,72 L30,60 Q28,70 28,86 L22,90 Z" fill="url(#hairLL)"/>
+                <ellipse cx="50" cy="48" rx="17" ry="19" fill="#fce0ce"/>
+                <path d="M22,55 C22,30 32,18 50,18 C68,18 78,30 78,55 C76,42 72,36 64,36 L36,36 C28,36 24,42 22,55 Z" fill="#1a1015"/>
+                <path d="M40,48 Q43,46 46,48" stroke="#1a0810" stroke-width="1" fill="none"/>
+                <path d="M54,48 Q57,46 60,48" stroke="#1a0810" stroke-width="1" fill="none"/>
+                <ellipse cx="43" cy="52" rx="2.5" ry="3" fill="#1a0810"/>
+                <ellipse cx="57" cy="52" rx="2.5" ry="3" fill="#1a0810"/>
+                <ellipse cx="43.5" cy="51" rx="0.7" ry="0.8" fill="#fff"/>
+                <ellipse cx="57.5" cy="51" rx="0.7" ry="0.8" fill="#fff"/>
+                <path d="M45,62 Q50,64 55,62" stroke="#9a1f55" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                <ellipse cx="38" cy="56" rx="2.5" ry="2" fill="#f4a98a" opacity="0.6"/>
+                <ellipse cx="62" cy="56" rx="2.5" ry="2" fill="#f4a98a" opacity="0.6"/>
+                <rect x="42" y="78" width="16" height="3" rx="1" fill="#1a0a14"/>
+                <path d="M22,82 L22,100 L78,100 L78,82 L62,82 L60,86 Q50,92 40,86 L38,82 Z" fill="#1a0a14"/>
+                <ellipse cx="50" cy="84" rx="6" ry="3" fill="#fce0ce"/>
+              </svg>
+            </div>
+            <div class="mk-name-pill">辣辣</div>
+            <div class="mk-desc">我就是你最敢说的毒舌闺蜜！帮你打破恋爱幻想、戳破情感陷阱，吐槽犀利又到位，句句都为你好～</div>
+            <div class="mk-divider"></div>
+            <div class="mk-price"><span class="mk-price-yen">¥</span>0.02</div>
+          </div>
+
+          <div class="mk-card neon-orange" id="mk3" onclick="selectMk(3)">
+            <div class="mk-avatar">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="bgRX" cx="50%" cy="50%" r="60%">
+                    <stop offset="0%" stop-color="#2a1810"/>
+                    <stop offset="100%" stop-color="#0a0508"/>
+                  </radialGradient>
+                  <linearGradient id="hairRX" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#5a3820"/>
+                    <stop offset="100%" stop-color="#2a1810"/>
+                  </linearGradient>
+                </defs>
+                <rect width="100" height="100" fill="url(#bgRX)"/>
+                <ellipse cx="50" cy="44" rx="19" ry="21" fill="#e8b890"/>
+                <path d="M30,42 C28,24 38,14 50,14 C62,14 72,24 70,42 C68,32 64,28 60,28 L40,28 C36,28 32,32 30,42 Z M34,30 L40,26 L46,30 L52,26 L58,30 L64,26 L66,32" stroke="#1a0808" stroke-width="0" fill="url(#hairRX)"/>
+                <path d="M40,46 L46,44 M54,44 L60,46" stroke="#2a1810" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                <ellipse cx="42" cy="50" rx="2" ry="2.5" fill="#4a78a8"/>
+                <ellipse cx="58" cy="50" rx="2" ry="2.5" fill="#4a78a8"/>
+                <circle cx="42" cy="50" r="0.9" fill="#1a2238"/>
+                <circle cx="58" cy="50" r="0.9" fill="#1a2238"/>
+                <circle cx="42.3" cy="49.7" r="0.3" fill="#fff"/>
+                <circle cx="58.3" cy="49.7" r="0.3" fill="#fff"/>
+                <path d="M48,57 L52,57" stroke="#1a0808" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                <path d="M44,62 L56,62" stroke="#7a4a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M28,75 L26,100 L74,100 L72,75 L68,72 L62,74 L58,72 L54,76 L46,76 L42,72 L38,74 L32,72 Z" fill="#1a1018"/>
+                <path d="M38,76 L42,80 L42,100 L38,100 Z M62,76 L58,80 L58,100 L62,100 Z" fill="#e8b890"/>
+                <ellipse cx="42" cy="84" rx="3" ry="6" fill="#cf9a72"/>
+                <ellipse cx="58" cy="84" rx="3" ry="6" fill="#cf9a72"/>
+                <path d="M28,68 Q22,72 22,80 L22,100 L28,100 Z M72,68 Q78,72 78,80 L78,100 L72,100 Z" fill="#cf9a72"/>
+              </svg>
+            </div>
+            <div class="mk-name-pill">REX</div>
+            <div class="mk-desc">我能给你满格安全感！以男性视角给你直接果断的建议，教你敢直面问题、稳抓行动时机～</div>
+            <div class="mk-divider"></div>
+            <div class="mk-price"><span class="mk-price-yen">¥</span>0.05</div>
+          </div>
+        </div>
+        </div>
+        <div class="start-chat-area">
+          <button class="start-chat-btn" onclick="startChat()"><span>💬</span> 开始和红娘聊聊</button>
+          <div class="start-chat-note">通过自然对话完善资料，AI 为你精准匹配</div>
+        </div>
+      </div>
+
+      <!-- CHAT PHASE -->
+      <div id="chatPhase" style="display:none;flex-direction:column;height:100%">
+        <div class="chat-header">
+          <div class="chat-back" onclick="backToSelect()">‹</div>
+          <div class="chat-avatar" id="chatAvatarDiv" style="--dv-c:#22D3EE;background:linear-gradient(135deg,#060a14,#0d1225);border:2px solid #22D3EE;box-shadow:0 0 14px rgba(34,211,238,0.35);display:flex;align-items:center;justify-content:center;font-size:18px">🌀</div>
+          <div class="chat-info">
+            <div class="chat-name" id="chatName">阿淮 红娘</div>
+            <div class="chat-status">● 在线 · 小奶狗模式</div>
+          </div>
+          <div style="font-size:20px;cursor:pointer;color:var(--text2)" onclick="showToast('⚙️ 设置')">⋯</div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg-row">
+            <div class="msg-av" id="chatAvSm" style="background:linear-gradient(135deg,#060a14,#0d1225);border:1.5px solid #22D3EE;box-shadow:0 0 8px rgba(34,211,238,0.25);display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:50%">🌀</div>
+            <div class="msg-bubble">哇哦～你终于来啦！我是阿淮，你的专属小奶狗红娘 🐾 我会全力帮你找到那个对的人！先说说你自己吧，多大了，做什么的？</div>
+          </div>
+          <div class="msg-row user">
+            <div class="msg-av-user">🧑</div>
+            <div class="msg-bubble">我今年28岁，在互联网公司做产品经理，北京人</div>
+          </div>
+          <div class="msg-row">
+            <div class="msg-av chatAvSm2" style="background:linear-gradient(135deg,#060a14,#0d1225);border:1.5px solid #22D3EE;box-shadow:0 0 8px rgba(34,211,238,0.25);display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:50%">🌀</div>
+            <div class="msg-bubble">哇！产品经理耶！北京的帅哥/美女产品经理，我已经想到好多人选啦 ✨ 平时喜欢干嘛？有什么爱好？</div>
+          </div>
+          <div class="msg-row user">
+            <div class="msg-av-user">🧑</div>
+            <div class="msg-bubble">骑行、徒步，偶尔写写东西，工作日也会早起健身</div>
+          </div>
+          <div class="msg-row">
+            <div class="msg-av chatAvSm2" style="background:linear-gradient(135deg,#060a14,#0d1225);border:1.5px solid #22D3EE;box-shadow:0 0 8px rgba(34,211,238,0.25);display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:50%">🌀</div>
+            <div class="msg-bubble">哎呀你好自律啊！早起健身！我都做不到的那种 🥺 那你心目中理想的另一半是什么样的？</div>
+          </div>
+          <div class="msg-row user">
+            <div class="msg-av-user">🧑</div>
+            <div class="msg-bubble">希望对方也爱运动，有自己的事业，最好从事医疗或者教育行业，三观要正</div>
+          </div>
+          <div class="msg-row" id="typingRow">
+            <div class="msg-av chatAvSm2" style="background:linear-gradient(135deg,#060a14,#0d1225);border:1.5px solid #22D3EE;box-shadow:0 0 8px rgba(34,211,238,0.25);display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:50%">🌀</div>
+            <div class="msg-bubble"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input class="chat-input" id="chatInput" placeholder="和红娘说说..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="chat-send" onclick="sendChat()">↑</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-item" onclick="navigateTo('homeScreen')"><div class="nav-icon">🏠</div><div class="nav-label">广场</div></div>
+      <div class="nav-item active" onclick="navigateTo('aiScreen');chatStarted&&backToSelect()"><div class="nav-icon">💌</div><div class="nav-label">红娘</div></div>
+      <div class="nav-center-btn" onclick="actGuard(()=>showToast('✨ 寻找有缘人 ...'))"><div class="nav-icon">✨</div><div class="nav-label">遇见</div></div>
+      <div class="nav-item" onclick="actGuard(()=>showToast('💬 暂无新消息'))"><div class="nav-icon">💬</div><div class="nav-label">消息</div></div>
+      <div class="nav-item" onclick="navigateTo('myScreen')"><div class="nav-icon">👤</div><div class="nav-label">我的</div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ MY SCREEN ═══════════ -->
+  <div class="screen" id="myScreen">
+    <div class="screen-content">
+      <div class="profile-header">
+        <div class="profile-top-row">
+          <div class="my-title">我的</div>
+          <button class="icon-btn" onclick="navigateTo('settingsScreen')">⚙️</button>
+        </div>
+        <div class="profile-top">
+          <div class="profile-avatar">🧑</div>
+          <div>
+            <div class="profile-name">叶子墨</div>
+            <div class="profile-id">ID: UD20240428</div>
+            <div class="verify-btn" onclick="showToast('✓ 已通过实名认证')">✓ 已实名认证</div>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="profile-stat"><div class="stat-num">28</div><div class="stat-label">被查看</div></div>
+          <div class="profile-stat"><div class="stat-num">6</div><div class="stat-label">心动</div></div>
+          <div class="profile-stat"><div class="stat-num">2</div><div class="stat-label">互动中</div></div>
+          <div class="profile-stat"><div class="stat-num">1</div><div class="stat-label">订单</div></div>
+        </div>
+      </div>
+      <div class="my-content">
+        <div class="my-section">
+          <div class="my-menu-item" onclick="navigateTo('interestTagsScreen')">
+            <div class="my-menu-icon mi-1">📋</div>
+            <div><div class="my-menu-label">我的资料</div><div class="my-menu-sub">完善度 75% · 点击完善</div></div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+          <div class="my-menu-item" onclick="navigateTo('interestTagsScreen')">
+            <div class="my-menu-icon mi-3">🏷️</div>
+            <div><div class="my-menu-label">我的兴趣标签</div><div class="my-menu-sub">完善标签让 AI 更懂你</div></div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+          <div class="my-menu-item" onclick="showPoster()">
+            <div class="my-menu-icon mi-2">📮</div>
+            <div><div class="my-menu-label">相亲海报</div><div class="my-menu-sub">AI 生成专属海报</div></div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+        </div>
+        <div class="my-section">
+          <div class="my-menu-item" onclick="navigateTo('orderScreen')">
+            <div class="my-menu-icon mi-3">📦</div>
+            <div><div class="my-menu-label">我的订单</div><div class="my-menu-sub">查看匹配池订单</div></div>
+            <div class="my-menu-badge">1</div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+          <div class="my-menu-item" onclick="showToast('❤️ 收藏列表')">
+            <div class="my-menu-icon mi-1">❤️</div>
+            <div><div class="my-menu-label">我的收藏</div><div class="my-menu-sub">6 位心动对象</div></div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+          <div class="my-menu-item" onclick="showToast('🌊 许愿池记录')">
+            <div class="my-menu-icon mi-4">🌊</div>
+            <div><div class="my-menu-label">我的愿望</div><div class="my-menu-sub">1 张愿望卡生效中</div></div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+        </div>
+        <div class="my-section">
+          <div class="my-menu-item" onclick="navigateTo('settingsScreen')">
+            <div class="my-menu-icon mi-5">⚙️</div>
+            <div class="my-menu-label">设置</div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+          <div class="my-menu-item" onclick="showToast('🎁 邀请好友得 ¥50 红包')">
+            <div class="my-menu-icon mi-4">🎁</div>
+            <div><div class="my-menu-label">邀请好友</div><div class="my-menu-sub">邀请 1 人得 ¥50 红包</div></div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+          <div class="my-menu-item" onclick="showToast('📞 400-888-8888')">
+            <div class="my-menu-icon mi-2">🎧</div>
+            <div class="my-menu-label">联系客服</div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+        </div>
+        <div style="height:20px"></div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item" onclick="navigateTo('homeScreen')"><div class="nav-icon">🏠</div><div class="nav-label">广场</div></div>
+      <div class="nav-item" onclick="navigateTo('aiScreen')"><div class="nav-icon">💌</div><div class="nav-label">红娘</div></div>
+      <div class="nav-center-btn" onclick="actGuard(()=>showToast('✨ 寻找有缘人 ...'))"><div class="nav-icon">✨</div><div class="nav-label">遇见</div></div>
+      <div class="nav-item" onclick="actGuard(()=>showToast('💬 暂无新消息'))"><div class="nav-icon">💬</div><div class="nav-label">消息</div></div>
+      <div class="nav-item active" onclick="navigateTo('myScreen')"><div class="nav-icon">👤</div><div class="nav-label">我的</div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ ORDER SCREEN ═══════════ -->
+  <div class="screen" id="orderScreen">
+    <div class="sub-header">
+      <div class="back-btn" onclick="navigateTo('myScreen')">‹</div>
+      <div class="sub-title">我的订单</div>
+    </div>
+    <div class="screen-content" style="padding-top:8px">
+      <div class="order-list">
+        <div class="order-card">
+          <div class="order-card-hd">
+            <div class="order-date">2024-04-20 14:32</div>
+            <div class="order-status status-active">进行中</div>
+          </div>
+          <div class="order-divider"></div>
+          <div class="order-pool-name">🎯 特殊职业/圈层匹配池</div>
+          <div class="order-mk">红娘：阿淮 · 订单号：UD240420001</div>
+          <div class="order-footer">
+            <div class="order-total">¥399.00</div>
+            <button class="order-action-btn" onclick="navigateTo('aiScreen');startChat()">进入对话</button>
+          </div>
+        </div>
+        <div style="text-align:center;color:var(--text3);font-size:13px;padding:40px 20px">
+          <div style="font-size:40px;margin-bottom:12px">📭</div>
+          暂无更多订单
+          <div style="margin-top:8px;color:var(--primary2);cursor:pointer;font-weight:700" onclick="navigateTo('aiScreen')">去开启匹配 →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SETTINGS SCREEN ═══════════ -->
+  <div class="screen" id="settingsScreen">
+    <div class="sub-header">
+      <div class="back-btn" onclick="navigateTo('myScreen')">‹</div>
+      <div class="sub-title">设置</div>
+    </div>
+    <div class="screen-content" style="padding-top:8px">
+      <div style="padding:0 20px">
+        <div class="my-section" style="margin-top:14px">
+          <div style="padding:14px 16px;font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.8px">账号安全</div>
+          <div class="my-menu-item" onclick="showToast('📱 绑定手机')">
+            <div class="my-menu-icon mi-3">📱</div>
+            <div><div class="my-menu-label">手机号</div><div class="my-menu-sub">138****8888</div></div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+          <div class="my-menu-item" onclick="showToast('🔒 修改密码')">
+            <div class="my-menu-icon mi-5">🔒</div>
+            <div class="my-menu-label">修改密码</div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+          <div class="my-menu-item" onclick="showToast('🛡️ 实名认证已通过')">
+            <div class="my-menu-icon mi-4">🛡️</div>
+            <div><div class="my-menu-label">实名认证</div><div class="my-menu-sub">已认证</div></div>
+            <span style="color:var(--green);font-size:11px;font-weight:700">已完成</span>
+          </div>
+        </div>
+        <div class="my-section">
+          <div class="my-menu-item" onclick="showToast('📜 用户协议')">
+            <div class="my-menu-icon mi-5">📜</div>
+            <div class="my-menu-label">用户协议</div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+          <div class="my-menu-item" onclick="showToast('🔏 隐私政策')">
+            <div class="my-menu-icon mi-5">🔏</div>
+            <div class="my-menu-label">隐私政策</div>
+            <div class="my-menu-arrow">›</div>
+          </div>
+          <div class="my-menu-item" onclick="showToast('ℹ️ v1.0.0')">
+            <div class="my-menu-icon mi-5">ℹ️</div>
+            <div class="my-menu-label">关于 Udupai</div>
+            <span style="font-size:12px;color:var(--text3)">v1.0.0</span>
+          </div>
+        </div>
+        <button class="settings-logout-btn" onclick="showToast('👋 已退出登录')">退出登录</button>
+        <div class="settings-deactivate" onclick="showToast('⚠️ 注销需客服审核，请联系客服')">注销账号</div>
+        <div style="height:20px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 兴趣标签 SCREEN ═══════════ -->
+  <div class="screen" id="interestTagsScreen">
+    <div class="sub-header">
+      <div class="back-btn" onclick="navigateTo('myScreen')">‹</div>
+      <div class="sub-title">我的兴趣标签</div>
+      <div style="margin-left:auto;font-size:12px;color:var(--text3)">已选 <span id="tagSelectedCount" style="color:var(--primary2);font-weight:800;font-family:Outfit,sans-serif">0</span></div>
+    </div>
+    <div class="tags-layout">
+      <div class="tags-side" id="tagsSide"></div>
+      <div class="tags-main" id="tagsMain"></div>
+    </div>
+    <div class="tag-bottom-bar">
+      <div class="tag-count">已选择 <strong id="tagCountB">0</strong>/30 个标签</div>
+      <button class="tag-save-btn" onclick="saveTags()">保存我的标签</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ 线下活动报名落地页 SCREEN ═══════════ -->
+  <div class="screen" id="signupLandingScreen">
+    <div class="signup-back" onclick="navigateTo('eventDetailScreen')">‹</div>
+    <div class="signup-content">
+      <!-- 1. 活动首屏 banner -->
+      <div class="signup-banner">
+        <div class="signup-banner-tag" id="sgBannerTag">第 12 期 · 上海专场 · 名额有限</div>
+        <div class="signup-banner-title" id="sgBannerTitle">周末脱单局 · 同城优质单身线下交友</div>
+        <div class="signup-banner-sub" id="sgBannerSub">拒绝无效社交，遇见同频的 TA</div>
+      </div>
+
+      <!-- 2. 活动核心信息展示区 -->
+      <div class="signup-section">
+        <div class="signup-section-title">活动信息</div>
+        <div class="info-card">
+          <div class="info-row">
+            <div class="info-icon">🎉</div>
+            <div class="info-text">
+              <div class="info-label">活动主题</div>
+              <div class="info-value" id="sgTopic">五一城市精英脱单派对</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📅</div>
+            <div class="info-text">
+              <div class="info-label">活动时间</div>
+              <div class="info-value-strong" id="sgTime">2025年5月1日 19:30 - 22:00</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">👥</div>
+            <div class="info-text">
+              <div class="info-label">招募人数</div>
+              <div class="info-value">
+                男 20 名 · 女 20 名（共 40 人）
+                <span style="color:#F9A8D4;font-weight:700;margin-left:6px;font-size:11px" id="sgSpots">仅剩 8 位</span>
+              </div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📍</div>
+            <div class="info-text">
+              <div class="info-label">活动地点</div>
+              <div class="info-value">
+                上海市黄浦区南京东路 100 号 <strong style="color:#fff">外滩源 · 1865 LOFT</strong>
+                <span class="info-action" onclick="showToast('🗺️ 跳转高德地图导航中...')">📍 导航</span>
+              </div>
+              <div style="font-size:11px;color:var(--text3);margin-top:4px;line-height:1.5">
+                🚇 地铁 2/10 号线南京东路站 4 号口步行 5 分钟<br>
+                🅿️ 周边付费停车场（外滩源 P3）
+              </div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">💰</div>
+            <div class="info-text">
+              <div class="info-label">活动费用</div>
+              <div class="info-value-strong">¥ 299 / 人</div>
+              <div class="fee-block">
+                <div class="fee-row"><span class="fee-label">含</span><span class="fee-val">饮品 2 杯 + 精致小食 + 破冰道具</span></div>
+                <div class="fee-row"><span class="fee-label">退费规则</span><span class="fee-val">活动开始前 24h 全额退</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📋</div>
+            <div class="info-text">
+              <div class="info-label">活动流程</div>
+              <div class="flow-list">
+                <div class="flow-item"><div class="flow-time">19:30</div><div class="flow-content"><div class="flow-event">签到入场 · 互动破冰</div><div class="flow-desc">领取专属互动手环、AI 性格小测试</div></div></div>
+                <div class="flow-item"><div class="flow-time">19:50</div><div class="flow-content"><div class="flow-event">游戏环节 · 1V1 速配</div><div class="flow-desc">每轮 5 分钟，AI 智能轮换席位</div></div></div>
+                <div class="flow-item"><div class="flow-time">20:50</div><div class="flow-content"><div class="flow-event">主题派对 · 自由社交</div><div class="flow-desc">DJ 现场、心动手环匿名连线</div></div></div>
+                <div class="flow-item"><div class="flow-time">21:30</div><div class="flow-content"><div class="flow-event">心动揭晓 · 定向交换</div><div class="flow-desc">AI 揭晓双向心动，交换联系方式</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 活动亮点 / 价值传递区 -->
+      <div class="signup-section">
+        <div class="signup-section-title">为什么选我们</div>
+        <div class="highlight-grid">
+          <div class="hl-card"><div class="hl-emoji">🎯</div><div class="hl-title">严选优质单身</div><div class="hl-desc">100% 实名学历核验</div></div>
+          <div class="hl-card c2"><div class="hl-emoji">🤖</div><div class="hl-title">AI 智能匹配</div><div class="hl-desc">基于性格三观智能轮换</div></div>
+          <div class="hl-card c3"><div class="hl-emoji">🎭</div><div class="hl-title">破冰不尬聊</div><div class="hl-desc">专业红娘 + 互动游戏</div></div>
+          <div class="hl-card c4"><div class="hl-emoji">🛡️</div><div class="hl-title">隐私安全</div><div class="hl-desc">匿名心动，双向才解锁</div></div>
+        </div>
+      </div>
+
+      <!-- 4. 品牌信任与合规说明区 -->
+      <div class="signup-section" style="padding-bottom:120px">
+        <div class="signup-section-title">品牌信任 · 联系方式</div>
+        <div class="brand-card">
+          <div class="brand-row">
+            <div class="brand-label">主办方</div>
+            <div class="brand-value">Udup AI 红娘</div>
+          </div>
+          <div class="brand-row">
+            <div class="brand-label">已举办场次</div>
+            <div class="brand-value" style="color:#F9A8D4">48 期 · 6800+ 报名</div>
+          </div>
+          <div class="brand-row">
+            <div class="brand-label">客服微信</div>
+            <div class="brand-value">
+              udupAI_2024
+              <span class="copy-btn" onclick="copyText('udupAI_2024')">📋 复制</span>
+            </div>
+          </div>
+          <div class="brand-row">
+            <div class="brand-label">联系电话</div>
+            <div class="brand-value">
+              400-888-8888
+              <span class="call-btn" onclick="showToast('📞 正在拨打 400-888-8888...')">📞 拨打</span>
+            </div>
+          </div>
+          <div class="compliance-text">
+            ✓ 主办方资质：上海遇对了科技有限公司｜营业执照已备案<br>
+            ✓ 实名核验：所有报名用户均通过公安实名核验<br>
+            ✓ 隐私保护：依据《个人信息保护法》仅用于本次活动匹配
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 悬浮"立即报名"按钮 -->
+    <div class="signup-cta-bar">
+      <div class="signup-cta-info">
+        <div class="signup-cta-spots">名额：<strong id="sgCtaSpots">仅剩 8 位</strong></div>
+        <div class="signup-cta-price">¥299 <span>/ 人</span></div>
+      </div>
+      <button class="signup-cta-btn" id="sgCtaBtn" onclick="openSignupForm()">立即报名</button>
+    </div>
+  </div>
+
+  <!-- ══════════ OVERLAYS ══════════ -->
+
+  <!-- PHONE VERIFY MODAL -->
+  <div class="overlay verify-modal-wrap" id="verifyOverlay" onclick="if(event.target===this)closeVerify()">
+    <div class="verify-modal">
+      <!-- Step 1: Phone input -->
+      <div class="verify-step active" id="verifyStep1">
+        <div style="text-align:center;font-size:48px;margin-bottom:12px">📱</div>
+        <div class="verify-title">验证手机号</div>
+        <div class="verify-sub">报名前需要验证手机号，确保活动名额安全有效</div>
+        <div class="verify-input-wrap">
+          <input class="verify-input" id="phoneInput" type="tel" placeholder="请输入手机号" maxlength="11">
+        </div>
+        <button class="verify-next-btn" onclick="goVerifyStep2()">获取验证码</button>
+        <button class="verify-cancel" onclick="closeVerify()">取消</button>
+      </div>
+      <!-- Step 2: OTP -->
+      <div class="verify-step" id="verifyStep2">
+        <div style="text-align:center;font-size:48px;margin-bottom:12px">🔐</div>
+        <div class="verify-title">输入验证码</div>
+        <div class="verify-sub">验证码已发送至 <strong style="color:var(--primary2)" id="phoneMasked"></strong><br>有效期 5 分钟</div>
+        <div class="otp-grid">
+          <input class="otp-box" maxlength="1" oninput="otpNext(this,0)" id="otp0">
+          <input class="otp-box" maxlength="1" oninput="otpNext(this,1)" id="otp1">
+          <input class="otp-box" maxlength="1" oninput="otpNext(this,2)" id="otp2">
+          <input class="otp-box" maxlength="1" oninput="otpNext(this,3)" id="otp3">
+        </div>
+        <div style="text-align:center;color:var(--text3);font-size:12px;margin-bottom:14px">
+          没收到？<span style="color:var(--primary2);cursor:pointer" onclick="showToast('📲 已重新发送')">重新发送</span> <span id="countdown">59s</span>
+        </div>
+        <button class="verify-next-btn" onclick="goVerifyStep3()">确认验证</button>
+        <button class="verify-cancel" onclick="closeVerify()">取消</button>
+      </div>
+      <!-- Step 3: Success -->
+      <div class="verify-step" id="verifyStep3">
+        <div class="verify-success-icon">🎉</div>
+        <div class="verify-title">验证成功！</div>
+        <div class="verify-sub" style="margin-bottom:20px">手机号验证通过，正在为你确认报名...</div>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text3);margin-bottom:8px"><span>活动名称</span><span id="confirmEventName" style="color:var(--text);font-weight:600"></span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text3);margin-bottom:8px"><span>活动时间</span><span id="confirmEventTime" style="color:var(--text);font-weight:600"></span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text3)"><span>应付金额</span><span id="confirmEventPrice" style="color:var(--cyan);font-weight:800;font-family:Outfit,sans-serif;font-size:16px"></span></div>
+        </div>
+        <button class="verify-next-btn" onclick="closeVerify();openPayment()">确认并支付</button>
+        <button class="verify-cancel" onclick="closeVerify()">稍后再说</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT SHEET -->
+  <div class="overlay payment-overlay" id="paymentOverlay" onclick="if(event.target===this)closePayment()">
+    <div class="payment-sheet">
+      <div class="sheet-handle"></div>
+      <div class="payment-title" id="paySheetTitle">开启匹配服务</div>
+      <div class="payment-plan" id="paymentPlanEl">
+        <div class="payment-plan-name" id="payPlanName"></div>
+        <div class="payment-plan-price" id="payPlanPrice"></div>
+        <div class="payment-plan-desc" id="payPlanDesc"></div>
+      </div>
+      <div class="payment-features" id="payFeatures"></div>
+      <div class="payment-methods">
+        <div class="payment-method selected" onclick="selPayMethod(this)">💚 微信支付</div>
+        <div class="payment-method" onclick="selPayMethod(this)">🔵 支付宝</div>
+      </div>
+      <button class="pay-btn" id="payBtn" onclick="confirmPay()">确认支付</button>
+    </div>
+  </div>
+
+  <!-- POSTER OVERLAY -->
+  <div class="overlay poster-overlay" id="posterOverlay" onclick="if(event.target===this)closePoster()">
+    <div class="poster">
+      <div class="poster-logo">Udupai · 遇对了</div>
+      <div class="poster-avatar-lg">🧑</div>
+      <div class="poster-name">叶子墨</div>
+      <div class="poster-info">28岁 · 北京 · 产品经理<br>硕士学历 · 热爱骑行与徒步</div>
+      <div class="poster-tags">
+        <div class="poster-tag">🚴 骑行</div><div class="poster-tag">🥾 徒步</div>
+        <div class="poster-tag">✍️ 写作</div><div class="poster-tag">💪 健身</div>
+      </div>
+      <div class="poster-qr">📱</div>
+      <div class="poster-slogan">扫码认识我 · 遇见对的人</div>
+    </div>
+    <button class="poster-close-btn" onclick="closePoster()">保存海报</button>
+  </div>
+
+  <!-- WISH CREATE OVERLAY -->
+  <div class="overlay wish-create-overlay" id="wishCreateOverlay" onclick="if(event.target===this)closeWishCreate()">
+    <div class="wish-create-sheet">
+      <div class="sheet-handle"></div>
+      <!-- Step 1: Write wish -->
+      <div class="w-step on" id="wStep1">
+        <div class="w-step-hd">✨ 写下你的愿望</div>
+        <div class="w-step-sub">用自然语言描述，AI 自动生成你的专属愿望卡</div>
+        <div class="w-suggestions">
+          <div class="w-sugg" onclick="fillWish(this)">想找一起骑行的人</div>
+          <div class="w-sugg" onclick="fillWish(this)">爱旅行的灵魂</div>
+          <div class="w-sugg" onclick="fillWish(this)">深夜聊天的人</div>
+          <div class="w-sugg" onclick="fillWish(this)">文艺安静型</div>
+          <div class="w-sugg" onclick="fillWish(this)">有趣又自律</div>
+          <div class="w-sugg" onclick="fillWish(this)">喜欢户外运动</div>
+        </div>
+        <textarea class="w-textarea" id="wishTextInput" maxlength="100" placeholder="比如：想找个喜欢早起健身的人，周末可以一起骑行。或者：此刻很想和人聊聊星星和宇宙..." oninput="onWishInput()"></textarea>
+        <div class="w-char-row"><span id="wishCharCount">0</span> / 100</div>
+        <div class="w-dur-lbl">愿望有效期</div>
+        <div class="w-dur-row">
+          <div class="w-dur-btn on" id="wDur24" onclick="selDur('24h',this)">⏱ 24 小时</div>
+          <div class="w-dur-btn" id="wDur3d" onclick="selDur('3天',this)">📅 3 天</div>
+        </div>
+        <button class="w-gen-btn" id="wishGenBtn" onclick="startWishGen()" disabled>🤖 AI 为我生成愿望卡</button>
+        <button class="w-cancel-btn" onclick="closeWishCreate()">取消</button>
+      </div>
+      <!-- Step 2: Generating -->
+      <div class="w-step" id="wStep2">
+        <div class="w-gen-area">
+          <div class="w-gen-icon">🤖</div>
+          <div class="w-gen-title">AI 正在为你创作...</div>
+          <div class="w-gen-steps-list">
+            <div class="w-gen-step" id="gs0">分析你的愿望描述语义</div>
+            <div class="w-gen-step" id="gs1">识别情绪标签与偏好</div>
+            <div class="w-gen-step" id="gs2">匹配最合适的视觉风格</div>
+            <div class="w-gen-step" id="gs3">生成专属愿望卡</div>
+          </div>
+          <div class="w-prog-wrap"><div class="w-prog-bar" id="wProgBar"></div></div>
+        </div>
+      </div>
+      <!-- Step 3: Preview -->
+      <div class="w-step" id="wStep3">
+        <div class="w-step-hd">🎨 你的专属愿望卡</div>
+        <div class="w-step-sub">AI 已根据你的描述生成以下愿望卡，确认后发布</div>
+        <div class="w-prev-card" id="wishPrevCard"></div>
+        <div class="w-action-row">
+          <button class="w-regen-btn" onclick="regenWish()">🔄 重新生成</button>
+          <button class="w-publish-btn" onclick="publishWish()">🚀 发布愿望卡</button>
+        </div>
+        <button class="w-cancel-btn" onclick="closeWishCreate()">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GACHA MODAL -->
+  <div class="overlay gacha-modal" id="gachaModal">
+    <div class="gacha-box">
+      <div class="gacha-box-icon" id="gachaIcon">🎊</div>
+      <div class="gacha-box-title" id="gachaTitle">你捞到了！</div>
+      <div class="gacha-box-content" id="gachaContent"></div>
+      <button class="gacha-close-btn" onclick="closeGacha()">收下啦 ✨</button>
+    </div>
+  </div>
+
+  <!-- 登录 OVERLAY -->
+  <div class="overlay login-overlay" id="loginOverlay" onclick="if(event.target===this)cancelLogin()">
+    <div class="login-sheet">
+      <div class="login-hd">
+        <div class="login-logo">Udupai</div>
+        <div class="login-title">欢迎来到 Udupai · 遇对了</div>
+        <div class="login-sub">请先登录，让 AI 为你寻找对的人</div>
+      </div>
+      <div class="login-form">
+        <div class="login-input-wrap">
+          <span class="login-prefix">+86</span>
+          <input class="login-input has-prefix" id="loginPhone" type="tel" placeholder="请输入手机号" maxlength="11" oninput="onLoginInput()">
+        </div>
+        <div class="login-otp-wrap">
+          <input class="login-input login-otp-input" id="loginOtp" type="tel" placeholder="请输入 6 位验证码" maxlength="6" oninput="onLoginInput()">
+          <button class="login-otp-btn" id="loginOtpBtn" onclick="sendLoginOtp()">获取验证码</button>
+        </div>
+      </div>
+      <div class="login-agree" onclick="toggleLoginAgree()">
+        <div class="login-checkbox" id="loginCheckbox">✓</div>
+        <div>我已阅读并同意 <a onclick="event.stopPropagation();showToast('📜 用户协议')">《用户协议》</a> 和 <a onclick="event.stopPropagation();showToast('🔏 隐私政策')">《隐私政策》</a>，未注册的手机号将自动创建账号</div>
+      </div>
+      <button class="login-submit" id="loginSubmitBtn" onclick="submitLogin()" disabled>登录 / 注册</button>
+      <button class="login-cancel" onclick="cancelLogin()">先逛逛，稍后登录</button>
+    </div>
+  </div>
+
+  <!-- 报名表单 OVERLAY -->
+  <div class="overlay signup-form-overlay" id="signupFormOverlay" onclick="if(event.target===this)closeSignupForm()">
+    <div class="signup-form-sheet">
+      <div class="form-sheet-header">
+        <div class="form-sheet-title">填写报名信息</div>
+        <div class="form-sheet-close" onclick="closeSignupForm()">×</div>
+      </div>
+      <div class="form-sheet-body">
+        <div class="form-field">
+          <label class="form-label">姓名<span class="required">*</span></label>
+          <input class="form-input" id="fName" type="text" placeholder="请输入真实姓名（2-10 字）" maxlength="10">
+        </div>
+        <div class="form-field">
+          <label class="form-label">性别<span class="required">*</span></label>
+          <div class="radio-row" id="fGender">
+            <div class="radio-pill" data-v="男" onclick="selRadio('fGender',this)">👦 男</div>
+            <div class="radio-pill" data-v="女" onclick="selRadio('fGender',this)">👧 女</div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">出生年份<span class="required">*</span></label>
+          <div class="form-select-wrap">
+            <select class="form-select" id="fYear">
+              <option value="">请选择（不小于 25 岁）</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">所在城市<span class="required">*</span></label>
+          <div class="form-select-wrap">
+            <select class="form-select" id="fCity">
+              <option value="上海">上海</option>
+              <option value="北京">北京</option>
+              <option value="深圳">深圳</option>
+              <option value="广州">广州</option>
+              <option value="杭州">杭州</option>
+              <option value="成都">成都</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">学历<span class="required">*</span></label>
+          <div class="radio-row" id="fEdu">
+            <div class="radio-pill" data-v="大专以下" onclick="selRadio('fEdu',this)">大专以下</div>
+            <div class="radio-pill" data-v="大专" onclick="selRadio('fEdu',this)">大专</div>
+            <div class="radio-pill" data-v="本科" onclick="selRadio('fEdu',this)">本科</div>
+            <div class="radio-pill" data-v="硕士" onclick="selRadio('fEdu',this)">硕士</div>
+            <div class="radio-pill" data-v="博士" onclick="selRadio('fEdu',this)">博士</div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">婚姻状况<span class="required">*</span></label>
+          <div class="radio-row" id="fMarriage">
+            <div class="radio-pill" data-v="未婚" onclick="selRadio('fMarriage',this)">未婚</div>
+            <div class="radio-pill" data-v="离异" onclick="selRadio('fMarriage',this)">离异</div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">从事职业<span class="required">*</span></label>
+          <input class="form-input" id="fJob" type="text" placeholder="例如：产品经理、医生、教师">
+        </div>
+        <div class="form-field">
+          <label class="form-label">月收入<span class="required">*</span></label>
+          <div class="radio-row" id="fIncome">
+            <div class="radio-pill" data-v="5k以下" onclick="selRadio('fIncome',this)">5k 以下</div>
+            <div class="radio-pill" data-v="5k-10k" onclick="selRadio('fIncome',this)">5k-10k</div>
+            <div class="radio-pill" data-v="10k-20k" onclick="selRadio('fIncome',this)">10k-20k</div>
+            <div class="radio-pill" data-v="20k以上" onclick="selRadio('fIncome',this)">20k 以上</div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">手机号码<span class="required">*</span></label>
+          <input class="form-input" id="fPhone" type="tel" placeholder="11 位有效手机号" maxlength="11">
+        </div>
+        <div class="form-field">
+          <label class="form-label">微信号<span class="required">*</span></label>
+          <input class="form-input" id="fWechat" type="text" placeholder="便于活动通知与确认">
+        </div>
+        <div class="form-field">
+          <label class="form-label">报名宣言（选填）</label>
+          <textarea class="form-input form-textarea" id="fSlogan" maxlength="200" placeholder="一句话介绍自己 / 期待遇见怎样的 TA（最多 200 字）" oninput="updateSloganCount()"></textarea>
+          <div class="form-char-count"><span id="sloganCount">0</span> / 200</div>
+        </div>
+        <div class="form-agreement" id="fAgreement" onclick="toggleFormAgree()">
+          <div class="login-checkbox" id="fAgreeBox"></div>
+          <div>我已知晓并接受 <a onclick="event.stopPropagation();showToast('📜 个人信息收集使用规则')">《个人信息收集使用规则》</a> 与 <a onclick="event.stopPropagation();showToast('📜 活动报名须知')">《活动报名须知》</a></div>
+        </div>
+      </div>
+      <div class="form-submit-bar">
+        <button class="form-submit-btn" onclick="submitSignupForm()">提交报名</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 报名成功 OVERLAY -->
+  <div class="overlay signup-success-modal" id="signupSuccessOverlay">
+    <div class="success-box">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">报名成功！</div>
+      <div class="success-desc">系统已为你保留专属席位<br>短信通知正在发送至你的手机...</div>
+      <div class="success-info-card">
+        <div class="success-info-row"><span class="lbl">活动主题</span><span class="val">五一城市精英脱单派对</span></div>
+        <div class="success-info-row"><span class="lbl">活动时间</span><span class="val">5月1日 19:30</span></div>
+        <div class="success-info-row"><span class="lbl">活动地点</span><span class="val">外滩源 · 1865 LOFT</span></div>
+        <div class="success-info-row"><span class="lbl">报名编号</span><span class="val" style="font-family:Outfit,sans-serif">UD20250501-0033</span></div>
+      </div>
+      <div class="success-actions">
+        <button class="success-cancel-btn" onclick="closeSuccess()">取消</button>
+        <button class="success-share-btn" onclick="closeSuccess();showSharePoster()">🔗 一键分享</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分享海报 OVERLAY -->
+  <div class="overlay share-poster-modal" id="sharePosterOverlay" onclick="if(event.target===this)closeSharePoster()">
+    <div class="share-poster">
+      <div class="share-poster-hd">
+        <div class="share-poster-tag">UDUP AI · 第 12 期</div>
+        <div class="share-poster-title">周末脱单局<br>同城优质单身线下交友</div>
+      </div>
+      <div class="share-poster-body">
+        <div class="share-poster-info">
+          <div class="share-poster-info-row"><span>📅 时间</span><span>2025年5月1日 19:30</span></div>
+          <div class="share-poster-info-row"><span>📍 地点</span><span>外滩源 · 1865 LOFT</span></div>
+          <div class="share-poster-info-row"><span>👥 人数</span><span>男20女20 · 25-35岁</span></div>
+          <div class="share-poster-info-row"><span>🎯 主题</span><span>城市精英脱单派对</span></div>
+        </div>
+      </div>
+      <div class="share-poster-foot">
+        <div class="share-poster-qr">📱</div>
+        <div class="share-poster-foot-text">扫码立即报名<br><strong>我已成功报名 · 等你一起来</strong></div>
+      </div>
+    </div>
+    <div class="share-actions">
+      <button class="share-action-btn" onclick="showToast('📷 海报已保存到相册');closeSharePoster()">💾 保存图片</button>
+      <button class="share-action-btn primary" onclick="showToast('🎉 已分享到朋友圈');closeSharePoster()">🌐 分享朋友圈</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+</div>
+
+
+<!-- ══════════ SCRIPTS ══════════ -->
+<script>
+// ── DATA ──
+const events=[
+  {
+    img:'https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=700&h=400&fit=crop',
+    tags:[{text:'🔥 即将截止',cls:'chip pink'},{text:'50人活动',cls:'chip'}],
+    title:'五一城市精英相亲夜',sub:'北京·三里屯 | 5月1日',
+    info:[{l:'时间',v:'5月1日 19:30'},{l:'地点',v:'北京·三里屯'},{l:'人数',v:'男20女20'},{l:'年龄',v:'25-35岁'}],
+    timeline:[
+      {t:'18:30',e:'签到入场',d:'凭票扫码入场，领取专属名牌，享受迎宾饮品'},
+      {t:'19:00',e:'破冰游戏',d:'AI 灵魂匹配小游戏，快速找到话题相近的人'},
+      {t:'20:00',e:'自由交流',d:'精心设计的 6 轮转桌交流，每轮 10 分钟'},
+      {t:'21:30',e:'心动投票',d:'匿名投票，AI 统计互选结果，当场公布'},
+      {t:'22:00',e:'自由互动',d:'晚宴+夜生活，互选成功的双方可获得专属礼包'}
+    ],
+    desc:'Udupai 五一精英相亲夜，面向25-35岁城市精英人群，现场设置 AI 匹配游戏、专属红娘主持、多轮转桌交流。活动全程由专业红娘主持，配合 AI 灵魂测算，为你找到真正合拍的人。',
+    price:'¥299',spots:'仅剩 8 个名额',time:'5月1日 19:30'
+  },
+  {
+    img:'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=700&h=400&fit=crop',
+    tags:[{text:'🌿 户外活动',cls:'chip green'},{text:'小团精品',cls:'chip'}],
+    title:'周末户外徒步·慢慢遇见你',sub:'上海·辰山植物园 | 4月27日',
+    info:[{l:'时间',v:'4月27日 9:00'},{l:'地点',v:'上海·辰山植物园'},{l:'人数',v:'20人小团'},{l:'年龄',v:'24-32岁'}],
+    timeline:[
+      {t:'8:30',e:'集合出发',d:'辰山植物园正门集合，领取活动手环'},
+      {t:'9:00',e:'破冰热身',d:'徒步前自我介绍小游戏，随机分成4人小组'},
+      {t:'10:00',e:'主题徒步',d:'约8公里徒步路线，穿越植物园核心景区'},
+      {t:'12:00',e:'野餐时光',d:'共享野餐，分享自带的食物，自然拉近距离'},
+      {t:'13:30',e:'自由活动',d:'心仪的人自由组合继续探索，红娘在旁助力'}
+    ],
+    desc:'沿路美景，边走边聊，用最自然的方式认识彼此。不同于传统相亲局的压迫感，徒步是最自然的破冰方式。共同经历一段路，往往比任何话语都更有力量。',
+    price:'¥168',spots:'仅剩 12 个名额',time:'4月27日 09:00'
+  },
+  {
+    img:'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&h=400&fit=crop',
+    tags:[{text:'☕ 文艺精品',cls:'chip cyan'},{text:'10人限量',cls:'chip'}],
+    title:'咖啡馆·读书相遇会',sub:'深圳·南山区 | 4月26日',
+    info:[{l:'时间',v:'4月26日 14:00'},{l:'地点',v:'深圳·南山区'},{l:'人数',v:'10人精品'},{l:'年龄',v:'26-36岁'}],
+    timeline:[
+      {t:'13:45',e:'到达签到',d:'提前进场，感受咖啡馆氛围，专属饮品迎宾'},
+      {t:'14:00',e:'书单分享',d:'每人分享近期在读的一本书，3分钟简介'},
+      {t:'15:00',e:'主题讨论',d:'AI 根据书单偏好智能分配话题组，深度交流'},
+      {t:'16:00',e:'自由阅读',d:'各自安静阅读一段时间，感受对方的阅读状态'},
+      {t:'17:00',e:'心动传书',d:'将你最想推荐给某人的书名写在卡片上，匿名传递'}
+    ],
+    desc:'读书是最好的灵魂相遇。在咖啡香和书香中，遇见同频的你。10人精品小圈，不喧嚣，不焦虑，只是安静地，在文字中找到彼此。',
+    price:'¥128',spots:'仅剩 6 个名额',time:'4月26日 14:00'
+  }
+];
+
+// ── CURRENT STATE ──
+let currentEventIdx=0,chatStarted=false,countdownTimer=null,isLoggedIn=false,pendingAction=null;
+const mkNames=['干娘','阿淮','辣辣','REX'];
+const mkRoles=['脱单气氛组','邻家弟弟','毒舌闺蜜','安全感担当'];
+const mkColors=['#F472B6','#22D3EE','#A78BFA','#FB923C'];
+const mkOpenings=[
+  '哎哟乖崽来啦～干娘我给你掌掌眼 👵 先说说你今年多大、做什么的？',
+  '哇哦～你终于来啦！我是阿淮，你的专属小奶狗红娘 🐾 我会全力帮你找到那个对的人！先说说你自己吧，多大了，做什么的？',
+  '本辣评估师上线 💅 别废话，把你的基本盘报上来——年龄、职业、城市，三连。',
+  '嘿，兄弟（姐妹），REX 在此 💪 直接说重点：年龄、职业、想找什么样的人？'
+];
+let selectedMk=1;
+
+// ── NAVIGATION ──
+function navigateTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='aiScreen'&&!chatStarted){
+    document.getElementById('matchmakerSelect').style.display='';
+    document.getElementById('chatPhase').style.display='none';
+  }
+}
+
+// ── BANNER ──
+let bannerIdx=0;
+setInterval(()=>{
+  bannerIdx=(bannerIdx+1)%3;
+  document.getElementById('bannerTrack').style.transform=`translateX(-${bannerIdx*100}%)`;
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===bannerIdx));
+},3200);
+
+// ── SECTIONS ──
+function switchSection(i,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section-panel').forEach((p,j)=>p.classList.toggle('active',i===j));
+}
+function switchWishTab(i,btn){
+  document.querySelectorAll('.wish-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['wishPanel0','wishPanel1','wishPanel2'].forEach((id,j)=>{
+    document.getElementById(id).style.display=i===j?'block':'none';
+  });
+}
+
+// ── EVENT DETAIL ──
+function openEventDetail(idx){
+  currentEventIdx=idx;
+  const e=events[idx];
+  document.getElementById('detailImg').src=e.img;
+  document.getElementById('detailTags').innerHTML=e.tags.map(t=>`<span class="${t.cls}">${t.text}</span>`).join('');
+  document.getElementById('detailTitle').textContent=e.title;
+  document.getElementById('detailSub').textContent=e.sub;
+  document.getElementById('detailPrice').innerHTML=e.price+' <span>/ 人</span>';
+  document.getElementById('detailSpotsLeft').textContent=e.spots;
+  document.getElementById('detailInfoGrid').innerHTML=e.info.map(it=>`
+    <div class="detail-info-item"><div class="dii-label">${it.l}</div><div class="dii-value">${it.v}</div></div>
+  `).join('');
+  document.getElementById('detailTimeline').innerHTML=e.timeline.map((t,i)=>`
+    <div class="timeline-item">
+      <div class="tl-dot-wrap"><div class="tl-dot"></div>${i<e.timeline.length-1?'<div class="tl-line"></div>':''}</div>
+      <div class="tl-content"><div class="tl-time">${t.t}</div><div class="tl-event">${t.e}</div><div class="tl-desc">${t.d}</div></div>
+    </div>
+  `).join('');
+  document.getElementById('detailDesc').textContent=e.desc;
+  navigateTo('eventDetailScreen');
+}
+
+// ── VERIFY FLOW ──
+function openVerifyModal(){
+  document.getElementById('verifyStep1').className='verify-step active';
+  document.getElementById('verifyStep2').className='verify-step';
+  document.getElementById('verifyStep3').className='verify-step';
+  document.getElementById('phoneInput').value='';
+  ['otp0','otp1','otp2','otp3'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('verifyOverlay').classList.add('show');
+}
+function closeVerify(){document.getElementById('verifyOverlay').classList.remove('show');clearInterval(countdownTimer);}
+function goVerifyStep2(){
+  const ph=document.getElementById('phoneInput').value.trim();
+  if(ph.length<11){showToast('⚠️ 请输入正确的手机号');return;}
+  document.getElementById('phoneMasked').textContent=ph.replace(/(\d{3})\d{4}(\d{4})/,'$1****$2');
+  document.getElementById('verifyStep1').className='verify-step';
+  document.getElementById('verifyStep2').className='verify-step active';
+  document.getElementById('otp0').focus();
+  let secs=59;
+  document.getElementById('countdown').textContent=secs+'s';
+  clearInterval(countdownTimer);
+  countdownTimer=setInterval(()=>{
+    secs--;document.getElementById('countdown').textContent=secs>0?secs+'s':'';
+    if(secs<=0)clearInterval(countdownTimer);
+  },1000);
+}
+function otpNext(el,idx){
+  if(el.value.length===1&&idx<3)document.getElementById('otp'+(idx+1)).focus();
+}
+function goVerifyStep3(){
+  const otp=['otp0','otp1','otp2','otp3'].map(id=>document.getElementById(id).value).join('');
+  if(otp.length<4){showToast('⚠️ 请输入完整验证码');return;}
+  clearInterval(countdownTimer);
+  const e=events[currentEventIdx];
+  document.getElementById('confirmEventName').textContent=e.title;
+  document.getElementById('confirmEventTime').textContent=e.time;
+  document.getElementById('confirmEventPrice').textContent=e.price;
+  document.getElementById('verifyStep2').className='verify-step';
+  document.getElementById('verifyStep3').className='verify-step active';
+}
+
+// ── PAYMENT ──
+function openPayment(name,price,desc,features){
+  if(!name){
+    const e=events[currentEventIdx];
+    name=e.title;price=e.price;
+    desc='感受线下活动的真实温度，在自然氛围中遇见对的人';
+    features=['✅ 专业红娘全程主持','✅ AI 匹配游戏助力','✅ 活动当天可退款','✅ 含迎宾饮品'];
+  }
+  document.getElementById('paySheetTitle').textContent='确认报名并支付';
+  document.getElementById('payPlanName').textContent=name;
+  document.getElementById('payPlanPrice').textContent=price;
+  document.getElementById('payPlanDesc').textContent=desc;
+  document.getElementById('payFeatures').innerHTML=features.map(f=>`<div class="payment-feature">${f}</div>`).join('');
+  document.getElementById('payBtn').textContent='确认支付 '+price;
+  document.getElementById('paymentOverlay').classList.add('show');
+}
+function openMatchPayment(name,price,desc){
+  openPayment(name,price,desc,['✅ AI 深度画像分析','✅ 专属圈层资源库','✅ 红娘全程跟进','✅ 最多推送10位候选人']);
+}
+function closePayment(){document.getElementById('paymentOverlay').classList.remove('show');}
+function selPayMethod(el){document.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('selected'));el.classList.add('selected');}
+function confirmPay(){closePayment();setTimeout(()=>showToast('🎉 支付成功！感谢你的信任'),200);}
+
+// ── POSTER ──
+function showPoster(){document.getElementById('posterOverlay').classList.add('show');}
+function closePoster(){document.getElementById('posterOverlay').classList.remove('show');showToast('📷 海报已保存到相册');}
+
+// ── MATCHMAKER ──
+function selectMk(idx){
+  selectedMk=idx;
+  document.querySelectorAll('.mk-card').forEach((c,i)=>c.classList.toggle('selected',i===idx));
+  showToast(`已选择${mkNames[idx]} · ${mkRoles[idx]} 💕`);
+}
+function applyMkToChat(){
+  const c=mkColors[selectedMk]||'#22D3EE';
+  const av=document.getElementById('chatAvatarDiv');
+  if(av){av.style.borderColor=c;av.style.boxShadow=`0 0 14px ${c}60`;}
+  const cn=document.getElementById('chatName');if(cn)cn.textContent=mkNames[selectedMk]+' 红娘';
+  const cs=document.querySelector('#chatPhase .chat-status');if(cs)cs.textContent='● 在线 · '+mkRoles[selectedMk];
+  // recolor all small avatar dots in pre-filled bubbles
+  document.querySelectorAll('#chatMessages .msg-av').forEach(el=>{
+    el.style.borderColor=c;el.style.boxShadow=`0 0 8px ${c}40`;
+  });
+  // replace the very first opening bubble text with the selected mk's opening line
+  const firstBubble=document.querySelector('#chatMessages .msg-row:first-child .msg-bubble');
+  if(firstBubble)firstBubble.textContent=mkOpenings[selectedMk]||mkOpenings[1];
+}
+function startChat(){
+  if(!checkLogin()){pendingAction=()=>startChat();return;}
+  chatStarted=true;
+  document.getElementById('matchmakerSelect').style.display='none';
+  const cp=document.getElementById('chatPhase');
+  cp.style.display='flex';cp.style.flexDirection='column';cp.style.height='100%';
+  applyMkToChat();
+  setTimeout(showPoolRec,2200);
+}
+function backToSelect(){
+  chatStarted=false;
+  poolShown=false;
+  document.getElementById('matchmakerSelect').style.display='';
+  document.getElementById('chatPhase').style.display='none';
+}
+let poolShown=false;
+function showPoolRec(){
+  if(poolShown)return;poolShown=true;
+  const msgs=document.getElementById('chatMessages');
+  const tr=document.getElementById('typingRow');if(tr)tr.remove();
+  const c=mkColors[selectedMk]||'#22D3EE';
+  const a1=document.createElement('div');a1.className='msg-row';
+  a1.innerHTML=`<div class="msg-av chatAvSm2" style="background:linear-gradient(135deg,#060a14,#0d1225);border:1.5px solid ${c};box-shadow:0 0 8px ${c}40;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:50%">🌀</div><div class="msg-bubble">好嘞！根据你说的，你的需求偏向 <strong>特定圈层</strong>，我给你找到 3 个超适合你的匹配池 👇</div>`;
+  msgs.appendChild(a1);
+  const pc=document.createElement('div');pc.className='msg-pool-cards';
+  pc.innerHTML=`
+    <div class="pool-card" onclick="openMatchPayment('基础匹配池','¥199','适合大众化需求的用户')">
+      <div class="pool-name">🌱 基础匹配池</div>
+      <div class="pool-price">¥199 <span>一次性</span></div>
+      <div class="pool-desc">需求比较大众化，适合大多数用户</div>
+    </div>
+    <div class="pool-card best" onclick="openMatchPayment('特殊职业/圈层匹配池','¥399','覆盖医疗、教育等精英圈层')">
+      <div class="pool-best-badge">为你推荐</div>
+      <div class="pool-name">💼 特殊职业/圈层匹配池</div>
+      <div class="pool-price">¥399 <span>一次性</span></div>
+      <div class="pool-desc">覆盖医疗、教育精英圈 ✓ 最适合你</div>
+    </div>
+    <div class="pool-card" onclick="openMatchPayment('高端定制匹配池','¥899','海外留学、高净值人群')">
+      <div class="pool-name">👑 高端定制匹配池</div>
+      <div class="pool-price">¥899 <span>一次性</span></div>
+      <div class="pool-desc">极度精准，高净值属性定制</div>
+    </div>`;
+  msgs.appendChild(pc);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+// ── CHAT SEND ──
+function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const t=inp.value.trim();if(!t)return;
+  const msgs=document.getElementById('chatMessages');
+  const u=document.createElement('div');u.className='msg-row user';
+  u.innerHTML=`<div class="msg-av-user">🧑</div><div class="msg-bubble">${t}</div>`;
+  msgs.appendChild(u);inp.value='';
+  msgs.scrollTop=msgs.scrollHeight;
+  const replies=['哈哈好耶！记下来了 ✨','明白！这个方向有好多优秀的人选～','嗯嗯！我会帮你找到最合适的 🐾','太棒啦！继续说，我都记着的！'];
+  setTimeout(()=>{
+    const r=document.createElement('div');r.className='msg-row';
+    r.innerHTML=`<div class="msg-av chatAvSm2" style="background:linear-gradient(135deg,#060a14,#0d1225);border:1.5px solid #22D3EE;box-shadow:0 0 8px rgba(34,211,238,0.25);display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:50%">🌀</div><div class="msg-bubble">${replies[Math.floor(Math.random()*replies.length)]}</div>`;
+    msgs.appendChild(r);msgs.scrollTop=msgs.scrollHeight;
+  },700);
+}
+
+// ── WISH CREATE FLOW ──
+let wishDuration='24h';
+let generatedWish=null;
+
+const wishThemes=[
+  {cls:'wc-1',emoji:'🌅',tags:['运动','自律','活力']},
+  {cls:'wc-2',emoji:'🎵',tags:['音乐','文艺','浪漫']},
+  {cls:'wc-3',emoji:'🌿',tags:['自然','户外','探索']},
+  {cls:'wc-4',emoji:'🌙',tags:['深度','思考者','灵魂']},
+  {cls:'wc-5',emoji:'⭐',tags:['梦想','进取','努力']},
+  {cls:'wc-6',emoji:'🔥',tags:['热情','勇敢','独立']},
+];
+function matchWishTheme(text){
+  if(/运动|健身|骑行|跑步|游泳|徒步|爬山/.test(text))return wishThemes[0];
+  if(/音乐|唱歌|乐器|咖啡|读书|文艺|画画|电影/.test(text))return wishThemes[1];
+  if(/旅行|户外|自然|植物|山|海|露营/.test(text))return wishThemes[2];
+  if(/深夜|聊天|哲学|思考|宇宙|灵魂|安静/.test(text))return wishThemes[3];
+  if(/事业|进步|学习|目标|成长|梦想/.test(text))return wishThemes[4];
+  return wishThemes[Math.floor(Math.random()*wishThemes.length)];
+}
+function extractTags(text){
+  const map={
+    '运动|健身|骑行|跑步':'运动达人','旅行|旅游':'旅行控',
+    '读书|书籍':'爱读书','音乐|唱歌':'音乐人','咖啡':'咖啡控',
+    '早起|自律':'自律型','深夜|夜晚':'夜猫子','聊天|话题':'善聊天',
+    '电影|追剧':'影视迷','厨房|美食|做饭':'美食控','猫|狗|宠物':'爱宠物',
+  };
+  const tags=[];
+  for(const[k,v]of Object.entries(map)){if(new RegExp(k).test(text))tags.push(v);}
+  return tags.slice(0,3);
+}
+function openWishCreate(){
+  document.getElementById('wishTextInput').value='';
+  document.getElementById('wishCharCount').textContent='0';
+  document.getElementById('wishGenBtn').disabled=true;
+  document.getElementById('wProgBar').style.width='0';
+  ['wStep1','wStep2','wStep3'].forEach((id,i)=>{
+    document.getElementById(id).className='w-step'+(i===0?' on':'');
+  });
+  document.querySelectorAll('.w-gen-step').forEach(s=>s.classList.remove('lit'));
+  document.getElementById('wishCreateOverlay').classList.add('show');
+}
+function closeWishCreate(){document.getElementById('wishCreateOverlay').classList.remove('show');}
+function onWishInput(){
+  const v=document.getElementById('wishTextInput').value;
+  document.getElementById('wishCharCount').textContent=v.length;
+  document.getElementById('wishGenBtn').disabled=v.trim().length<6;
+}
+function fillWish(el){
+  document.getElementById('wishTextInput').value=el.textContent;
+  onWishInput();
+}
+function selDur(d,el){
+  wishDuration=d;
+  document.querySelectorAll('.w-dur-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+async function startWishGen(){
+  const text=document.getElementById('wishTextInput').value.trim();
+  if(!text)return;
+  document.getElementById('wStep1').className='w-step';
+  document.getElementById('wStep2').className='w-step on';
+  const steps=document.querySelectorAll('.w-gen-step');
+  const progBar=document.getElementById('wProgBar');
+  for(let i=0;i<steps.length;i++){
+    await new Promise(r=>setTimeout(r,650));
+    steps[i].classList.add('lit');
+    progBar.style.width=((i+1)/steps.length*100)+'%';
+  }
+  await new Promise(r=>setTimeout(r,400));
+  const theme=matchWishTheme(text);
+  const extraTags=extractTags(text);
+  const allTags=[...new Set([...theme.tags,...extraTags])].slice(0,3);
+  generatedWish={text,theme,tags:allTags,duration:wishDuration};
+  const prev=document.getElementById('wishPrevCard');
+  prev.className=`w-prev-card ${theme.cls}`;
+  prev.innerHTML=`
+    <div><div class="wish-ai-badge">✨ AI CARD</div>
+    <div class="w-prev-emoji">${theme.emoji}</div>
+    <div class="w-prev-text">${text}</div></div>
+    <div><div class="w-prev-tags">${allTags.map(t=>`<div class="wish-card-tag">${t}</div>`).join('')}</div>
+    <div class="wish-footer" style="margin-top:8px"><div class="wish-timer">⏱ ${wishDuration}有效</div></div></div>
+  `;
+  document.getElementById('wStep2').className='w-step';
+  document.getElementById('wStep3').className='w-step on';
+}
+function regenWish(){
+  document.getElementById('wStep3').className='w-step';
+  document.querySelectorAll('.w-gen-step').forEach(s=>s.classList.remove('lit'));
+  document.getElementById('wProgBar').style.width='0';
+  startWishGen();
+}
+function publishWish(){
+  closeWishCreate();
+  showToast('🌊 愿望卡已发布！等待有缘人揭榜...');
+  if(!generatedWish)return;
+  const d=generatedWish;
+  const grid=document.querySelector('.wish-cards-grid');
+  const card=document.createElement('div');
+  card.className='wish-card';
+  card.innerHTML=`<div class="wish-card-bg ${d.theme.cls}">
+    <div><div class="wish-ai-badge">✨ 我的</div><div class="wish-emoji">${d.theme.emoji}</div><div class="wish-text">${d.text}</div></div>
+    <div><div class="wish-card-tags">${d.tags.map(t=>`<div class="wish-card-tag">${t}</div>`).join('')}</div>
+    <div class="wish-footer"><div class="wish-timer">⏱ ${d.duration}有效</div><div class="wish-claim" style="opacity:0.6;cursor:default">已发布</div></div></div>
+  </div>`;
+  grid.insertBefore(card,grid.firstChild);
+}
+
+// ── GACHA ──
+const gachaResults=[
+  {icon:'🌸',title:'你捞到了愿望卡！',content:'「想找个能在深夜一起看星星的人，不用说话，只需要彼此在旁边。」\n\n— 一位浪漫的仙女 🌙'},
+  {icon:'🍀',title:'脱单好运语！',content:'✨ 今日好运提示：\n\n你的缘分正在路上，保持微笑，Ta 可能就在下一个转角等你。'},
+  {icon:'🔮',title:'AI 性格洞察！',content:'根据你今天的行为分析：\n\n你是一个感性与理性并存的人，适合寻找一个能理解你沉默的伴侣。'},
+];
+function openGacha(){
+  const r=gachaResults[Math.floor(Math.random()*gachaResults.length)];
+  document.getElementById('gachaIcon').textContent=r.icon;
+  document.getElementById('gachaTitle').textContent=r.title;
+  document.getElementById('gachaContent').textContent=r.content;
+  document.getElementById('gachaModal').classList.add('show');
+}
+function closeGacha(){document.getElementById('gachaModal').classList.remove('show');showToast('✨ 好运已收下！');}
+
+// ── TOAST ──
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ════════════════════════════════════════════════════
+   登录拦截（未登录可看首页，点击交互需要登录）
+═══════════════════════════════════════════════════════ */
+let loginPhoneOk=false,loginOtpOk=false,loginAgreed=true,loginOtpSent=false;
+function checkLogin(){
+  if(isLoggedIn)return true;
+  openLogin();
+  return false;
+}
+function openLogin(){
+  document.getElementById('loginPhone').value='';
+  document.getElementById('loginOtp').value='';
+  loginPhoneOk=false;loginOtpOk=false;loginOtpSent=false;
+  document.getElementById('loginOtpBtn').textContent='获取验证码';
+  document.getElementById('loginOtpBtn').disabled=true;
+  document.getElementById('loginCheckbox').classList.add('on');
+  loginAgreed=true;
+  refreshLoginSubmit();
+  document.getElementById('loginOverlay').classList.add('show');
+}
+function cancelLogin(){
+  document.getElementById('loginOverlay').classList.remove('show');
+  pendingAction=null;
+}
+function toggleLoginAgree(){
+  loginAgreed=!loginAgreed;
+  document.getElementById('loginCheckbox').classList.toggle('on',loginAgreed);
+  refreshLoginSubmit();
+}
+function onLoginInput(){
+  const ph=document.getElementById('loginPhone').value.trim();
+  const otp=document.getElementById('loginOtp').value.trim();
+  loginPhoneOk=/^1[3-9]\d{9}$/.test(ph);
+  loginOtpOk=otp.length===6;
+  document.getElementById('loginOtpBtn').disabled=!loginPhoneOk||loginOtpSent;
+  refreshLoginSubmit();
+}
+function refreshLoginSubmit(){
+  document.getElementById('loginSubmitBtn').disabled=!(loginPhoneOk&&loginOtpOk&&loginAgreed);
+}
+function sendLoginOtp(){
+  if(!loginPhoneOk)return;
+  loginOtpSent=true;
+  const btn=document.getElementById('loginOtpBtn');
+  btn.disabled=true;
+  let s=59;
+  btn.textContent=s+'s 后重发';
+  const it=setInterval(()=>{
+    s--;
+    if(s<=0){clearInterval(it);btn.textContent='获取验证码';btn.disabled=!loginPhoneOk;loginOtpSent=false;}
+    else btn.textContent=s+'s 后重发';
+  },1000);
+  showToast('📲 验证码已发送（演示：可输入任意 6 位）');
+}
+function submitLogin(){
+  if(!(loginPhoneOk&&loginOtpOk&&loginAgreed))return;
+  isLoggedIn=true;
+  document.getElementById('loginOverlay').classList.remove('show');
+  showToast('🎉 登录成功，欢迎来到 Udupai');
+  // 更新已登录状态
+  if(pendingAction){const fn=pendingAction;pendingAction=null;setTimeout(fn,300);}
+}
+
+/* ════════════════════════════════════════════════════
+   导航拦截（包装 navigateTo）
+═══════════════════════════════════════════════════════ */
+const _origNavigate=navigateTo;
+navigateTo=function(id){
+  // 首页可自由进入；其他页面需要登录
+  const publicPages=['homeScreen','eventDetailScreen','signupLandingScreen'];
+  if(!isLoggedIn&&!publicPages.includes(id)){
+    pendingAction=()=>_origNavigate(id);
+    openLogin();
+    return;
+  }
+  _origNavigate(id);
+};
+
+// 拦截首页内的非首页交互（红娘咨询、活动报名、收藏等）
+function navIntercept(targetId){
+  if(!isLoggedIn){pendingAction=()=>navigateTo(targetId);openLogin();return;}
+  navigateTo(targetId);
+}
+
+// 拦截动作 onclick（用于纯点击事件，如收藏、报名按钮）
+function actGuard(fn){
+  if(!isLoggedIn){pendingAction=fn;openLogin();return;}
+  fn();
+}
+
+// 收藏按钮（带 this 引用）
+function likeBtn(el){
+  if(!isLoggedIn){pendingAction=()=>likeBtn(el);openLogin();return;}
+  el.textContent='❤️';
+  showToast('已收藏！');
+}
+
+/* ════════════════════════════════════════════════════
+   兴趣标签页面
+═══════════════════════════════════════════════════════ */
+const tagCategories=[
+  {name:'外表',tags:[
+    {n:'腹肌',u:'https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=200&h=200&fit=crop'},
+    {n:'健壮',u:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=200&h=200&fit=crop'},
+    {n:'高个子',u:'https://images.unsplash.com/photo-1492288991661-058aa541ff43?w=200&h=200&fit=crop'},
+    {n:'厚嘴唇',u:'https://images.unsplash.com/photo-1530268729831-4b0b9e170218?w=200&h=200&fit=crop'},
+    {n:'皮肤清爽',u:'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&h=200&fit=crop'},
+    {n:'高鼻梁',u:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop'},
+    {n:'双眼皮',u:'https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=200&h=200&fit=crop'},
+    {n:'单眼皮',u:'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=200&h=200&fit=crop'},
+    {n:'大眼睛',u:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop'},
+  ]},
+  {name:'运动',tags:[
+    {n:'健身房',u:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=200&h=200&fit=crop'},
+    {n:'瑜伽',u:'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=200&h=200&fit=crop'},
+    {n:'跑步',u:'https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=200&h=200&fit=crop'},
+    {n:'骑行',u:'https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=200&h=200&fit=crop'},
+    {n:'游泳',u:'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=200&h=200&fit=crop'},
+    {n:'徒步',u:'https://images.unsplash.com/photo-1551632811-561732d1e306?w=200&h=200&fit=crop'},
+    {n:'网球',u:'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=200&h=200&fit=crop'},
+    {n:'滑雪',u:'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=200&h=200&fit=crop'},
+    {n:'冲浪',u:'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=200&h=200&fit=crop'},
+  ]},
+  {name:'美食',tags:[
+    {n:'日料',u:'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=200&h=200&fit=crop'},
+    {n:'火锅',u:'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=200&h=200&fit=crop'},
+    {n:'西餐',u:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&h=200&fit=crop'},
+    {n:'甜品',u:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=200&h=200&fit=crop'},
+    {n:'咖啡',u:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=200&h=200&fit=crop'},
+    {n:'下厨',u:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&h=200&fit=crop'},
+    {n:'夜市',u:'https://images.unsplash.com/photo-1555126634-323283e090fa?w=200&h=200&fit=crop'},
+    {n:'品酒',u:'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=200&h=200&fit=crop'},
+    {n:'探店',u:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=200&h=200&fit=crop'},
+  ]},
+  {name:'性格',tags:[
+    {n:'温柔',u:'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&h=200&fit=crop'},
+    {n:'幽默',u:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop'},
+    {n:'内向',u:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop'},
+    {n:'外向',u:'https://images.unsplash.com/photo-1463453091185-61582044d556?w=200&h=200&fit=crop'},
+    {n:'细心',u:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop'},
+    {n:'自律',u:'https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?w=200&h=200&fit=crop'},
+    {n:'乐观',u:'https://images.unsplash.com/photo-1488161628813-04466f872be2?w=200&h=200&fit=crop'},
+    {n:'高情商',u:'https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=200&h=200&fit=crop'},
+    {n:'独立',u:'https://images.unsplash.com/photo-1504593811423-6dd665756598?w=200&h=200&fit=crop'},
+  ]},
+  {name:'游戏',tags:[
+    {n:'王者荣耀',u:'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=200&h=200&fit=crop'},
+    {n:'原神',u:'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=200&h=200&fit=crop'},
+    {n:'吃鸡',u:'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=200&h=200&fit=crop'},
+    {n:'桌游',u:'https://images.unsplash.com/photo-1606503153255-59d8b8b82176?w=200&h=200&fit=crop'},
+    {n:'剧本杀',u:'https://images.unsplash.com/photo-1611891487122-207b273c601e?w=200&h=200&fit=crop'},
+    {n:'解谜',u:'https://images.unsplash.com/photo-1611996575749-79a3a250f948?w=200&h=200&fit=crop'},
+  ]},
+  {name:'生活',tags:[
+    {n:'养花',u:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=200&h=200&fit=crop'},
+    {n:'看展',u:'https://images.unsplash.com/photo-1531058020387-3be344556be6?w=200&h=200&fit=crop'},
+    {n:'露营',u:'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=200&h=200&fit=crop'},
+    {n:'摄影',u:'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=200&h=200&fit=crop'},
+    {n:'读书',u:'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=200&h=200&fit=crop'},
+    {n:'电影',u:'https://images.unsplash.com/photo-1489599162161-5ba9a5b67073?w=200&h=200&fit=crop'},
+    {n:'音乐',u:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&h=200&fit=crop'},
+    {n:'手工',u:'https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=200&h=200&fit=crop'},
+    {n:'写作',u:'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=200&h=200&fit=crop'},
+  ]},
+  {name:'恋爱',tags:[
+    {n:'同居',u:'https://images.unsplash.com/photo-1518049362265-d5b2a6b00b37?w=200&h=200&fit=crop'},
+    {n:'AA制',u:'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=200&h=200&fit=crop'},
+    {n:'仪式感',u:'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=200&h=200&fit=crop'},
+    {n:'异地恋',u:'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=200&h=200&fit=crop'},
+    {n:'晚婚',u:'https://images.unsplash.com/photo-1519741497674-611481863552?w=200&h=200&fit=crop'},
+    {n:'丁克',u:'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=200&h=200&fit=crop'},
+  ]},
+  {name:'风格',tags:[
+    {n:'极简',u:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=200&h=200&fit=crop'},
+    {n:'潮流',u:'https://images.unsplash.com/photo-1492447166138-50c3889fccb1?w=200&h=200&fit=crop'},
+    {n:'文艺',u:'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=200&h=200&fit=crop'},
+    {n:'商务',u:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop'},
+    {n:'休闲',u:'https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=200&h=200&fit=crop'},
+    {n:'复古',u:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=200&h=200&fit=crop'},
+  ]},
+  {name:'宠物',tags:[
+    {n:'猫',u:'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=200&h=200&fit=crop'},
+    {n:'狗',u:'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=200&h=200&fit=crop'},
+    {n:'仓鼠',u:'https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=200&h=200&fit=crop'},
+    {n:'兔子',u:'https://images.unsplash.com/photo-1535241749838-299277b6305f?w=200&h=200&fit=crop'},
+    {n:'鸟',u:'https://images.unsplash.com/photo-1444464666168-49d633b86797?w=200&h=200&fit=crop'},
+    {n:'鱼',u:'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=200&h=200&fit=crop'},
+  ]},
+  {name:'旅行',tags:[
+    {n:'海岛',u:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=200&h=200&fit=crop'},
+    {n:'雪山',u:'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=200&h=200&fit=crop'},
+    {n:'古镇',u:'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=200&h=200&fit=crop'},
+    {n:'欧洲',u:'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=200&h=200&fit=crop'},
+    {n:'日本',u:'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=200&h=200&fit=crop'},
+    {n:'公路',u:'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=200&h=200&fit=crop'},
+    {n:'徒步',u:'https://images.unsplash.com/photo-1551632811-561732d1e306?w=200&h=200&fit=crop'},
+    {n:'露营',u:'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=200&h=200&fit=crop'},
+    {n:'美食游',u:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=200&h=200&fit=crop'},
+  ]},
+];
+let currentTagCat=0;
+const selectedTags=new Set();
+function buildTagsSide(){
+  const side=document.getElementById('tagsSide');
+  side.innerHTML=tagCategories.map((c,i)=>
+    `<div class="tag-cat${i===currentTagCat?' active':''}" onclick="selectTagCat(${i})">${c.name}</div>`
+  ).join('');
+}
+function buildTagsMain(){
+  const main=document.getElementById('tagsMain');
+  const cat=tagCategories[currentTagCat];
+  main.innerHTML=`<div class="tag-grid">${cat.tags.map((t,i)=>{
+    const id=`${currentTagCat}_${i}`;
+    const sel=selectedTags.has(`${cat.name}::${t.n}`);
+    return `<div class="tag-item${sel?' selected':''}" onclick="toggleTag('${cat.name}','${t.n}',this)">
+      <div class="tag-bg" style="background-image:url('${t.u}')"></div>
+      <div class="tag-overlay"></div>
+      <div class="tag-label">${t.n}</div>
+    </div>`;
+  }).join('')}</div>
+  <div style="text-align:center;color:var(--text3);font-size:11px;padding:24px 0">— 已经到底了 —</div>`;
+}
+function selectTagCat(i){
+  currentTagCat=i;
+  buildTagsSide();buildTagsMain();
+}
+function toggleTag(cat,name,el){
+  const k=`${cat}::${name}`;
+  if(selectedTags.has(k)){selectedTags.delete(k);el.classList.remove('selected');}
+  else{
+    if(selectedTags.size>=30){showToast('⚠️ 最多选择 30 个标签');return;}
+    selectedTags.add(k);el.classList.add('selected');
+  }
+  document.getElementById('tagSelectedCount').textContent=selectedTags.size;
+  document.getElementById('tagCountB').textContent=selectedTags.size;
+}
+function saveTags(){
+  if(selectedTags.size<3){showToast('⚠️ 至少选择 3 个标签让 AI 更懂你');return;}
+  showToast(`✨ 已保存 ${selectedTags.size} 个标签，AI 匹配将更精准`);
+  setTimeout(()=>navigateTo('myScreen'),900);
+}
+buildTagsSide();buildTagsMain();
+
+/* ════════════════════════════════════════════════════
+   线下活动报名表单
+═══════════════════════════════════════════════════════ */
+let formGender='',formEdu='',formMarriage='',formIncome='',formAgreed=false;
+function openSignupForm(){
+  if(!isLoggedIn){pendingAction=openSignupForm;openLogin();return;}
+  // 填充出生年份选项
+  const yearSel=document.getElementById('fYear');
+  if(yearSel.options.length<=1){
+    const cy=new Date().getFullYear();
+    for(let y=cy-25;y>=cy-60;y--){
+      const op=document.createElement('option');op.value=y;op.textContent=y+' 年';
+      yearSel.appendChild(op);
+    }
+  }
+  // 重置
+  ['fName','fJob','fPhone','fWechat','fSlogan'].forEach(id=>{
+    const el=document.getElementById(id);el.value='';el.classList.remove('error');
+  });
+  document.getElementById('fYear').value='';
+  formGender='';formEdu='';formMarriage='';formIncome='';formAgreed=false;
+  document.querySelectorAll('#fGender .radio-pill,#fEdu .radio-pill,#fMarriage .radio-pill,#fIncome .radio-pill').forEach(p=>p.classList.remove('on'));
+  document.getElementById('fAgreeBox').classList.remove('on');
+  document.getElementById('fAgreement').classList.remove('error');
+  document.getElementById('sloganCount').textContent='0';
+  document.getElementById('signupFormOverlay').classList.add('show');
+}
+function closeSignupForm(){document.getElementById('signupFormOverlay').classList.remove('show');}
+function selRadio(groupId,el){
+  const v=el.dataset.v;
+  document.querySelectorAll(`#${groupId} .radio-pill`).forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  if(groupId==='fGender')formGender=v;
+  if(groupId==='fEdu')formEdu=v;
+  if(groupId==='fMarriage')formMarriage=v;
+  if(groupId==='fIncome')formIncome=v;
+}
+function toggleFormAgree(){
+  formAgreed=!formAgreed;
+  document.getElementById('fAgreeBox').classList.toggle('on',formAgreed);
+  document.getElementById('fAgreement').classList.toggle('error',!formAgreed&&formAgreed===false);
+  if(formAgreed)document.getElementById('fAgreement').classList.remove('error');
+}
+function updateSloganCount(){
+  document.getElementById('sloganCount').textContent=document.getElementById('fSlogan').value.length;
+}
+function submitSignupForm(){
+  // 字段校验
+  let ok=true;const errors=[];
+  const name=document.getElementById('fName').value.trim();
+  const year=document.getElementById('fYear').value;
+  const job=document.getElementById('fJob').value.trim();
+  const phone=document.getElementById('fPhone').value.trim();
+  const wechat=document.getElementById('fWechat').value.trim();
+  const setErr=(id,bad)=>{document.getElementById(id).classList.toggle('error',bad);if(bad)ok=false;};
+  setErr('fName',name.length<2||name.length>10);if(name.length<2||name.length>10)errors.push('姓名 2-10 字');
+  setErr('fJob',!job);if(!job)errors.push('职业');
+  setErr('fPhone',!/^1[3-9]\d{9}$/.test(phone));if(!/^1[3-9]\d{9}$/.test(phone))errors.push('手机号');
+  setErr('fWechat',!wechat);if(!wechat)errors.push('微信号');
+  if(!year){ok=false;errors.push('出生年份');}
+  if(!formGender){ok=false;errors.push('性别');}
+  if(!formEdu){ok=false;errors.push('学历');}
+  if(!formMarriage){ok=false;errors.push('婚姻状况');}
+  if(!formIncome){ok=false;errors.push('月收入');}
+  if(!formAgreed){
+    document.getElementById('fAgreement').classList.add('error');
+    ok=false;errors.push('协议');
+  }
+  if(!ok){showToast('⚠️ 请检查：'+errors.slice(0,3).join('、')+(errors.length>3?'等':''));return;}
+  // 通过本地校验 → 弹出短信验证码
+  closeSignupForm();
+  setTimeout(()=>openVerifyModal(true),200);
+}
+
+// 改写 verify 流程：报名表单提交后的验证 → 报名成功
+const _origGoStep3=goVerifyStep3;
+goVerifyStep3=function(){
+  const otp=['otp0','otp1','otp2','otp3'].map(id=>document.getElementById(id).value).join('');
+  if(otp.length<4){showToast('⚠️ 请输入完整验证码');return;}
+  clearInterval(countdownTimer);
+  // 模拟"已报名"概率（演示：直接成功）
+  closeVerify();
+  setTimeout(()=>{
+    document.getElementById('signupSuccessOverlay').classList.add('show');
+    setTimeout(()=>showToast('📲 短信通知已发送至你的手机'),1200);
+  },300);
+};
+function closeSuccess(){
+  document.getElementById('signupSuccessOverlay').classList.remove('show');
+}
+function showSharePoster(){
+  document.getElementById('sharePosterOverlay').classList.add('show');
+}
+function closeSharePoster(){
+  document.getElementById('sharePosterOverlay').classList.remove('show');
+}
+function copyText(t){
+  navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});
+  showToast(`📋 已复制：${t}`);
+}
+
+// 改写 openVerifyModal 以支持复用（活动报名/普通验证）
+const _origOpenVerify=openVerifyModal;
+openVerifyModal=function(forSignup){
+  document.getElementById('verifyStep1').className='verify-step';
+  document.getElementById('verifyStep2').className='verify-step active';
+  // 自动填入手机号
+  const ph=document.getElementById('fPhone')?.value||'';
+  document.getElementById('phoneMasked').textContent=ph?ph.replace(/(\d{3})\d{4}(\d{4})/,'$1****$2'):'138****8888';
+  ['otp0','otp1','otp2','otp3'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('otp0').focus();
+  let secs=59;
+  document.getElementById('countdown').textContent=secs+'s';
+  clearInterval(countdownTimer);
+  countdownTimer=setInterval(()=>{
+    secs--;document.getElementById('countdown').textContent=secs>0?secs+'s':'';
+    if(secs<=0)clearInterval(countdownTimer);
+  },1000);
+  document.getElementById('verifyOverlay').classList.add('show');
+};
+
+// ── CLOCK ──
+function tick(){const n=new Date();const h=String(n.getHours()).padStart(2,'0');const m=String(n.getMinutes()).padStart(2,'0');document.getElementById('clockTime').textContent=h+':'+m;}
+tick();setInterval(tick,10000);
+</script>
+</body>
+</html>
